@@ -15,6 +15,7 @@ This public repository contains **100% of the source code** compiled into the St
 ```text
 .
 ├── README.md                         # Overview, audit guide & install instructions
+├── ARCHITECTURE.md                   # 30-second walkthrough, diagram, benchmarks & latencies
 ├── SECURITY.md                       # Complete security, network & filesystem disclosure
 ├── LICENSE                           # MIT license (BotTheSpire)
 ├── CHANGELOG.md                      # Player-facing release history
@@ -30,7 +31,9 @@ This public repository contains **100% of the source code** compiled into the St
 │   ├── BotTheSpire.PureCs.Tests/     # Static IL scanner (--audit-il) & Harmony ABI verifier
 │   └── SpireAdvisor/                 # Vendored YuuLuo/spire-advisor HostSrc + MIT LICENSE
 ├── formal/                           # Lean 4 formal proofs (0 sorry, 0 axioms) & JSON conformance vectors
-└── docs/handbook/troubleshooting.md  # Crash recovery, Safe Mode & log collection guide
+└── docs/
+    ├── assets/                       # Benchmark charts referenced by README & ARCHITECTURE
+    └── handbook/troubleshooting.md   # Crash recovery, Safe Mode & log collection guide
 ```
 
 ### Quick Automated Audit (One-Liner)
@@ -53,9 +56,9 @@ The bundled neural network weights are **pure numeric tensor data** parsed by ou
 
 - **`.btsm`** — Flat graph + `float32`/`int8` weights for SpireNet gameplay policies (`IRONCLAD-COOP-exp3-v869.btsm` ~39 MB + 6 lazy-loaded 1P Solo Specialists `SOLO-*-S*.btsm` ~37–39 MB each).
 - **`.sgpt`** — Quantized `Q8_0` weights + pruned 16k vocab for optional local teammate banter (`spiregpt-135m-q8_0-v11.sgpt` ~118 MB).
-- **`.btsk`** — Tiny embedded CNN weights (83 classes) for map-doodle recognition (`sketch_cnn_v2.btsk`).
+- **`.btsk`** — Tiny embedded CNN weights (~1.6 MB, 83 classes) for map-doodle recognition (`sketch_cnn_v2.btsk`).
 
-Zero pickled Python, zero ONNX Runtime native libraries, and zero executable code exist inside any model file.
+Zero pickled Python, zero ONNX Runtime native libraries, and zero executable code exist inside any model file. See **[ARCHITECTURE.md](ARCHITECTURE.md)** for a 30-second walkthrough of the full 4-part local stack and runtime latencies.
 
 ---
 
@@ -99,7 +102,9 @@ Measured in headless deterministic simulation on frozen seed panels (`PureCsEngi
 | **4P Co-op** | `IRONCLAD-COOP-exp3-v869.btsm` | A10 | `n = 64` paired frozen seeds | **92.2%** (`59/64`) |
 | **1P Solo (6 Specialists)** | `SOLO-*-S*.btsm` (lazy-loaded per class) | A10 | `n = 96` Panel-B (`16/class`) | **88.5%** (`85/96`) · **92.5%** ex-Fool (`74/80`) |
 
-*Per-class 1P Solo A10 (`n = 16` each): Silent `16/16` (`100.0%`), Ironclad `15/16` (`93.8%`), Defect `15/16` (`93.8%`), Regent `14/16` (`87.5%`), Necrobinder `14/16` (`87.5%`), Fool `11/16` (`68.8%`). Co-op zero-shot slices: 3P A10 `81.2%` (`26/32`), 2P A10 `46.9%` (`15/32`).*
+*Per-class 1P Solo A10 (`n = 16` each): Silent `16/16` (`100.0%`), Ironclad `15/16` (`93.8%`), Defect `15/16` (`93.8%`), Regent `14/16` (`87.5%`), Necrobinder `14/16` (`87.5%`), Fool `11/16` (`68.8%`). Co-op zero-shot slices: 3P A10 `81.2%` (`26/32`), 2P A10 `46.9%` (`15/32`). Full charts & honest Dread Mode stress tests: **[ARCHITECTURE.md](ARCHITECTURE.md#benchmarks-ascension-10-greedy-ema)**.*
+
+![1P Solo Class Specialists — Ascension 10 Win Rate](docs/assets/bench_solo_specialists.png)
 
 ---
 
