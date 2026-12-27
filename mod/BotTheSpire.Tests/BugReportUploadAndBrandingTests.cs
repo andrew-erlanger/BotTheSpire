@@ -290,7 +290,16 @@ public sealed class BugReportUploadAndBrandingTests
         Assert.Contains("BugReportUploadHelper.BrandPillText", trackerSrc);
         Assert.Contains("🐞 Report to BotTheSpire...", trackerSrc);
         Assert.Contains("🐞 Send / Export Mod Crash", trackerSrc);
-        Assert.Contains("📂 Open Mod Logs", trackerSrc);
+        Assert.Contains("BugReportExporter.RevealButtonLabel", trackerSrc);
+
+        // Workshop Rule 2 guard: RevealBugReportFolder / OpenExportFolder must use clipboard copy under WORKSHOP_BUILD.
+        string rendererSrc = File.ReadAllText(Path.Combine(root, "mod", "BotTheSpire", "src", "Ui", "FumbleCardRenderer.cs"));
+        string exporterText = File.ReadAllText(Path.Combine(root, "mod", "BotTheSpire", "src", "Telemetry", "BugReportExporter.cs"));
+        Assert.Contains("#if WORKSHOP_BUILD", exporterText);
+        Assert.Contains("DisplayServer.ClipboardSet(dir);", exporterText);
+        Assert.Contains("public const string RevealButtonLabel = \"📂 Open Mod Logs\";", exporterText);
+        Assert.Contains("#if WORKSHOP_BUILD", rendererSrc);
+        Assert.Contains("DisplayServer.ClipboardSet(dir);", rendererSrc);
 
         // No Desktop litter on Cloud Send Report; Desktop copy on Save Local Only or upload failure fallback
         Assert.Contains("ExportLocalZip(note, copyToDesktop: false)", modalSrc);

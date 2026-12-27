@@ -2,7 +2,7 @@
 
 > **Play 2P–4P Co-op *Slay the Spire 2* solo with 1–3 RL-trained AI teammates, team up with Steam friends + AI bots, or train solo with an offline Grandmaster Live Tutor — 100% pure managed C# inside the real 3D game client.**
 
-**Bot the Spire** (`v0.9.4`) runs entirely in-process on .NET 9 (`System.Numerics.Vector<float>` SIMD) with **zero Python, zero external binaries, zero `Process.Start`, zero P/Invokes, zero `System.Reflection.Emit`, and zero `unsafe` blocks** in Steam Workshop builds. Supports *Slay the Spire 2* `v0.115.0`, `v0.114.0`, and `v0.111.1`.
+**Bot the Spire** (`v0.9.5`) runs entirely in-process on .NET 9 (`System.Numerics.Vector<float>` SIMD) with **zero Python, zero external binaries, zero `Process.Start`, zero OS shell launch calls, zero P/Invokes, zero `System.Reflection.Emit`, zero `System.Runtime.Loader`, and zero `unsafe` blocks** in Steam Workshop builds. Supports *Slay the Spire 2* `v0.115.0`, `v0.114.0`, and `v0.111.1`.
 
 ---
 
@@ -43,7 +43,8 @@ This public repository contains **100% of the source code** compiled into the St
 dotnet test mod/BotTheSpire.Tests/BotTheSpire.Tests.csproj --configuration Release
 
 # 2. Run the static IL metadata audit + Harmony ABI audit on any compiled BotTheSpire.dll
-#    Verifies: 0 P/Invokes, 0 Process.Start, 0 System.Net.*, 0 System.Reflection.Emit
+#    Verifies: 0 P/Invokes, 0 Process.Start, 0 OS shell launches, 0 System.Net.*,
+#              0 System.Reflection.Emit, 0 System.Runtime.Loader
 dotnet run --project mod/BotTheSpire.PureCs.Tests/BotTheSpire.PureCs.Tests.csproj --configuration Release -- \
   --audit-il path/to/BotTheSpire.dll
 ```
@@ -66,7 +67,7 @@ Zero pickled Python, zero ONNX Runtime native libraries, and zero executable cod
 
 ### Option 1: Steam Workshop (Recommended — 1 Click)
 
-Subscribe to **Bot the Spire** on the *Slay the Spire 2* Steam Workshop once published. Steam handles installation and updates automatically, and every upload passes Mega Crit's automated Workshop security scanner.
+Subscribe to [**Bot the Spire** on the *Slay the Spire 2* Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864044787) (Early Access — **Approved** by Mega Crit's automated Steam Workshop security scanner). Currently listed as **unlisted** until the Early Access launch announcement; once public, Steam handles installation and updates automatically.
 
 ### Option 2: Manual GitHub Release Install
 

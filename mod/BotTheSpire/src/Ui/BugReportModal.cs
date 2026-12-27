@@ -485,7 +485,11 @@ public sealed class BugReportModal
         _copyPathBtn.Pressed += OnCopyZipPathPressed;
         _statusActionsRow.AddChild(_copyPathBtn);
 
+#if WORKSHOP_BUILD
+        _openFolderBtn = MakeActionButton("📋 Copy Folder Path", primary: false, padH: 12, padV: 6, fontSize: 12);
+#else
         _openFolderBtn = MakeActionButton("📂 Open Folder", primary: false, padH: 12, padV: 6, fontSize: 12);
+#endif
         _openFolderBtn.Visible = false;
         _openFolderBtn.Pressed += OnOpenFolderPressed;
         _statusActionsRow.AddChild(_openFolderBtn);
@@ -1308,7 +1312,13 @@ public sealed class BugReportModal
             string target = !string.IsNullOrEmpty(_lastSavedZipPath)
                 ? _lastSavedZipPath
                 : Entry.DataDir;
-            BugReportExporter.RevealBugReportFolder(target);
+            bool ok = BugReportExporter.RevealBugReportFolder(target);
+#if WORKSHOP_BUILD
+            if (ok && GodotObject.IsInstanceValid(_openFolderBtn))
+            {
+                _openFolderBtn.Text = "✅ Copied Path!";
+            }
+#endif
         }
         catch { }
     }

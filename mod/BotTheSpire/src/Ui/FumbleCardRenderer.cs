@@ -102,9 +102,14 @@ public static class FumbleCardRenderer
         {
             string dir = string.IsNullOrWhiteSpace(customDir) ? ResolveExportDirectory() : customDir;
             Directory.CreateDirectory(dir);
+#if WORKSHOP_BUILD
+            DisplayServer.ClipboardSet(dir);
+            return true;
+#else
             Error err = OS.ShellShowInFileManager(dir, true);
             if (err == Error.Ok) return true;
             return OS.ShellOpen(dir) == Error.Ok;
+#endif
         }
         catch (Exception ex)
         {

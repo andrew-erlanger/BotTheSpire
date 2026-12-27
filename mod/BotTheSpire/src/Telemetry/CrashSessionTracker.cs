@@ -985,10 +985,10 @@ public static class CrashSessionTracker
             };
             btnRow.AddChild(_safeExportBtn);
 
-            Button openLogsBtn = MakePureGodotButton("📂 Open Mod Logs", isPrimary: false);
+            Button openLogsBtn = MakePureGodotButton(BugReportExporter.RevealButtonLabel, isPrimary: false);
             openLogsBtn.Pressed += () =>
             {
-                try { BugReportExporter.RevealBugReportFolder(Entry.DataDir); } catch { }
+                try { if (BugReportExporter.RevealBugReportFolder(Entry.DataDir) && BugReportExporter.IsWorkshopCopyOnly && GodotObject.IsInstanceValid(openLogsBtn)) openLogsBtn.Text = "✅ Copied!"; } catch { }
             };
             btnRow.AddChild(openLogsBtn);
 

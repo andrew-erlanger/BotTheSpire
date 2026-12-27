@@ -443,6 +443,9 @@ public static class Program
             "System.Net.WebSockets",
             "System.Reflection.Emit",
             "System.Runtime.InteropServices.NativeLibrary",
+            "System.Runtime.Loader",
+            "System.CodeDom",
+            "Microsoft.CodeAnalysis",
         };
         string[] bannedTypes =
         {
@@ -455,6 +458,29 @@ public static class Program
             "System.Net.Sockets.TcpClient",
             "System.Net.Sockets.Socket",
             "System.Net.Sockets.NetworkStream",
+            "MonoMod.Utils.DynamicMethodDefinition",
+            "Godot.CSharpScript",
+            "Godot.GDScript",
+        };
+        string[] bannedMemberRefs =
+        {
+            // Mega Crit Workshop Rule 2: No launching external programs / shell commands.
+            "Godot.OS::ShellOpen",
+            "Godot.OS::ShellShowInFileManager",
+            "Godot.OS::CreateProcess",
+            "Godot.OS::Execute",
+            "Godot.OS::ExecuteWithPipe",
+            "Godot.OS::Kill",
+            // Mega Crit Workshop Rule 3: No loading DLLs/packs or generating code at runtime.
+            "Godot.ProjectSettings::LoadResourcePack",
+            "System.Reflection.Assembly::Load",
+            "System.Reflection.Assembly::LoadFrom",
+            "System.Reflection.Assembly::LoadFile",
+            "System.Reflection.Assembly::UnsafeLoadFrom",
+            "System.Runtime.Loader.AssemblyLoadContext::LoadFromAssemblyPath",
+            "System.Runtime.Loader.AssemblyLoadContext::LoadFromStream",
+            "System.Runtime.Loader.AssemblyLoadContext::LoadFromNativeImagePath",
+            "System.Linq.Expressions.Expression::Compile",
         };
 
         int totalFindings = 0;
@@ -489,7 +515,20 @@ public static class Program
                     findings.Add($"Banned TypeRef: {full}");
             }
 
-            Console.WriteLine($"[IL AUDIT] {Path.GetFileName(path)} ({new FileInfo(path).Length / 1024} KB): TypeRefs={mr.TypeReferences.Count}, P/Invokes={pinvokes}, Findings={findings.Count}");
+            foreach (var mrh in mr.MemberReferences)
+            {
+                var m = mr.GetMemberReference(mrh);
+                if (m.Parent.Kind != HandleKind.TypeReference) continue;
+                var tr = mr.GetTypeReference((TypeReferenceHandle)m.Parent);
+                string ns = mr.GetString(tr.Namespace);
+                string tn = mr.GetString(tr.Name);
+                string parent = string.IsNullOrEmpty(ns) ? tn : $"{ns}.{tn}";
+                string sig = $"{parent}::{mr.GetString(m.Name)}";
+                if (bannedMemberRefs.Contains(sig))
+                    findings.Add($"Banned MemberRef: {sig}");
+            }
+
+            Console.WriteLine($"[IL AUDIT] {Path.GetFileName(path)} ({new FileInfo(path).Length / 1024} KB): TypeRefs={mr.TypeReferences.Count}, MemberRefs={mr.MemberReferences.Count}, P/Invokes={pinvokes}, Findings={findings.Count}");
             foreach (string f in findings) Console.WriteLine($"  !! {f}");
             totalFindings += findings.Count;
         }

@@ -412,9 +412,16 @@ public static partial class BugReportExporter
         w.WriteEndObject();
     }
 
+#if WORKSHOP_BUILD
+    public const bool IsWorkshopCopyOnly = true;
+    public const string RevealButtonLabel = "📋 Copy Folder Path";
+#else
+    public const bool IsWorkshopCopyOnly = false;
+    public const string RevealButtonLabel = "📂 Open Mod Logs";
+#endif
+
     /// <summary>
-    /// Reveals the <c>bug_reports</c> folder (or parent folder of <paramref name="zipOrDirPath"/>)
-    /// using Godot's Workshop-safe native OS shell APIs (zero <c>System.Diagnostics.Process</c>, zero P/Invokes).
+    /// Reveals the <c>bug_reports</c> folder (or copies its path to the clipboard in Steam Workshop builds).
     /// </summary>
     public static bool RevealBugReportFolder(string? zipOrDirPath)
     {
@@ -429,12 +436,17 @@ public static partial class BugReportExporter
                 return false;
             }
             Directory.CreateDirectory(dir);
+#if WORKSHOP_BUILD
+            DisplayServer.ClipboardSet(dir);
+            return true;
+#else
             Error err = OS.ShellShowInFileManager(dir, true);
             if (err == Error.Ok)
             {
                 return true;
             }
             return OS.ShellOpen(dir) == Error.Ok;
+#endif
         }
         catch (Exception ex)
         {
@@ -637,11 +649,24 @@ public static partial class BugReportExporter
 
             _bannerOpenFolderBtn = new Button
             {
+#if WORKSHOP_BUILD
+                Text = "📋 Copy Folder",
+#else
                 Text = "📂 Open Folder",
+#endif
                 MouseFilter = Control.MouseFilterEnum.Stop,
             };
             Sts2Theme.StyleButton(_bannerOpenFolderBtn, fontSize: 12, primary: true, padH: 10, padV: 5);
-            _bannerOpenFolderBtn.Pressed += () => RevealBugReportFolder(_bannerFolderTargetPath);
+            _bannerOpenFolderBtn.Pressed += () =>
+            {
+                bool ok = RevealBugReportFolder(_bannerFolderTargetPath);
+#if WORKSHOP_BUILD
+                if (ok && GodotObject.IsInstanceValid(_bannerOpenFolderBtn))
+                {
+                    _bannerOpenFolderBtn.Text = "✅ Copied!";
+                }
+#endif
+            };
             btnRow.AddChild(_bannerOpenFolderBtn);
 
             Button closeBtn = new Button

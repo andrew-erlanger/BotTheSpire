@@ -446,7 +446,11 @@ public sealed class SquadSuperlativesOverlay
 
         _openFolderBtn = new Button
         {
+#if WORKSHOP_BUILD
+            Text = "📋 Copy Cards Path",
+#else
             Text = "📂 Open Cards Folder",
+#endif
             FocusMode = Control.FocusModeEnum.None,
         };
         _openFolderBtn.Pressed += OnOpenFolderPressed;
@@ -1450,11 +1454,19 @@ public sealed class SquadSuperlativesOverlay
         bool ok = FumbleCardRenderer.OpenExportFolder();
         if (ok)
         {
+#if WORKSHOP_BUILD
+            ShowToast($"📋 Path copied to clipboard: {FumbleCardRenderer.ResolveExportDirectory()}", isError: false);
+#else
             ShowToast($"📂 Opened: {FumbleCardRenderer.ResolveExportDirectory()}", isError: false);
+#endif
         }
         else
         {
+#if WORKSHOP_BUILD
+            ShowToast("✕ Could not copy cards folder path on this platform.", isError: true);
+#else
             ShowToast("✕ Could not open cards folder on this platform.", isError: true);
+#endif
         }
     }
 

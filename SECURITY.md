@@ -1,6 +1,6 @@
 # Security & Privacy Disclosure
 
-This document accurately describes every security boundary, network call, file path, and binary format used by **Bot the Spire** (`v0.9.4`, Steam Workshop build).
+This document accurately describes every security boundary, network call, file path, and binary format used by **Bot the Spire** (`v0.9.5`, Steam Workshop build).
 
 ---
 
@@ -9,9 +9,9 @@ This document accurately describes every security boundary, network call, file p
 Enforced at compile time by `mod/BotTheSpire/BotTheSpire.csproj` (`-p:WorkshopBuild=true`) and verified automatically by our static metadata IL auditor (`mod/BotTheSpire.PureCs.Tests/Program.cs --audit-il`):
 
 - **Zero background network calls & zero auto-telemetry.** Nothing is sent unless you explicitly click **`Send`** inside the in-game Bug Report modal.
-- **Zero external processes or scripts.** No `System.Diagnostics.Process`, no `ProcessStartInfo`, no Python, no PowerShell, no shell scripts, and no bundled executables.
+- **Zero external processes or OS shell launches.** No `System.Diagnostics.Process`, no `ProcessStartInfo`, no `Godot.OS.ShellOpen` / `ShellShowInFileManager` / `CreateProcess` / `Execute` / `ExecuteWithPipe` / `Kill`, no Python, no PowerShell, no shell scripts, and no bundled executables.
 - **Zero native code or P/Invokes.** No `[DllImport]`, no `NativeLibrary`, no `.exe`/`.so`/`.dylib`, and no GDExtension.
-- **Zero dynamic code generation.** No `System.Reflection.Emit` (`VocabExport.cs` and `SlotNameScan.cs` are excluded under `WORKSHOP_BUILD` and replaced by a minimal runtime-only shim in `mod/BotTheSpire/src/Compat/VocabExportWorkshopShim.cs`), no Roslyn compilation, and no `Assembly.LoadFrom`.
+- **Zero dynamic code generation or runtime assembly loading.** No `System.Reflection.Emit` (`VocabExport.cs` and `SlotNameScan.cs` are excluded under `WORKSHOP_BUILD` and replaced by `mod/BotTheSpire/src/Compat/VocabExportWorkshopShim.cs`), no `System.Runtime.Loader` (`GameAssemblies.cs` is replaced by `mod/BotTheSpire/src/Compat/GameAssembliesWorkshopShim.cs`), no `Assembly.LoadFrom`, no `Expression.Compile`, no `ProjectSettings.LoadResourcePack`, and no Roslyn/CodeDom compilation.
 - **Zero `unsafe` code blocks.** `AllowUnsafeBlocks=false` in all Workshop builds and always in `BotTheSpire.PureCs`.
 - **Zero `System.Net.*` sockets or HTTP clients.** No `System.Net.Http`, `System.Net.Sockets`, `System.Net.WebSockets`, `HttpListener`, or `WebClient`.
 - **Zero obfuscation and zero runtime code downloads.** All gameplay code is compiled directly from this public repository into a single readable .NET 9 assembly (`BotTheSpire.dll`).
@@ -24,6 +24,7 @@ The following files exist in the repository for local development/testing only a
 - `src/DevApi/**/*.cs` (local HTTP dev/QA test harness)
 - `src/Voice/HttpLlmVoice.cs` (optional user-configured local Ollama/OpenAI URL)
 - `src/Ui/DebugScreenshotOverlay.cs` & `src/Ui/DebugScreenshotAnnotator.Pure.cs` (F8 screenshot annotator)
+- `SpireHost.Core/Boot/GameAssemblies.cs` (replaced by `src/Compat/GameAssembliesWorkshopShim.cs`)
 - `SpireHost.Core/Engine/HostProfile.cs`
 - `SpireHost.Obs/Vocab/VocabExport.cs` & `SpireHost.Obs/Vocab/SlotNameScan.cs`
 
@@ -42,7 +43,7 @@ When you explicitly click **`Send`** inside the in-game **BotTheSpire Bug Report
   - Rate limits: `5` reports/hour per IP, `200` reports/day globally
   - Automatic deletion: stored bug-report zips auto-delete after **30 days** via GCS lifecycle policy.
 
-> **Local folder reveal button:** Clicking "Open Folder" (in Film Room card export or Bug Report status actions) calls Godot's `OS.ShellShowInFileManager(dir, true)` with an `OS.ShellOpen(dir)` fallback strictly on that local directory so you can view your saved files. It never opens external URLs or executes programs.
+> **Local folder path button:** In Steam Workshop builds (`WORKSHOP_BUILD`), clicking "Copy Folder" / "Copy Cards Path" (in Film Room card export, Crash Recovery, Safe Mode, or Bug Report status actions) copies the local directory path to your clipboard via `DisplayServer.ClipboardSet(dir)` with zero OS shell calls. Source/Standard dev builds use `OS.ShellShowInFileManager(dir, true)` / `OS.ShellOpen(dir)` strictly on that local directory.
 
 ---
 
@@ -81,7 +82,8 @@ None of these formats use Python `pickle`, native runtimes, dynamic deserializer
 # Run unit tests (including Workshop csproj hygiene checks)
 dotnet test mod/BotTheSpire.Tests/BotTheSpire.Tests.csproj --configuration Release
 
-# Audit any compiled BotTheSpire.dll (checks 0 P/Invokes, 0 Process, 0 System.Net.*, 0 Reflection.Emit)
+# Audit any compiled BotTheSpire.dll (checks 0 P/Invokes, 0 Process, 0 OS shell launches,
+#   0 System.Net.*, 0 Reflection.Emit, 0 System.Runtime.Loader)
 dotnet run --project mod/BotTheSpire.PureCs.Tests/BotTheSpire.PureCs.Tests.csproj --configuration Release -- \
   --audit-il path/to/BotTheSpire.dll
 ```

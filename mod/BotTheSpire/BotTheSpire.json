@@ -3,7 +3,7 @@
   "name": "Bot the Spire — AI Teammates (Solo & Steam Co-op)",
   "author": "bot-the-spire",
   "description": "Play 2P-4P Slay the Spire 2 solo with 1-3 neural AI teammates, train solo with the Spire Dojo Grandmaster AI Coach (Live Hints, Golf Review & Interactive Map Pathing), or team up in Hybrid Steam Co-op with real friends + AI bots. Features live 3D bot speech bubbles, SpireGPT banter, Film Room clips, and 100% offline Pure-C# neural AI. Click \"Bot the Spire\" on the main menu to open the Bot Hub, or add AI bots inside any Steam Co-op lobby.",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "has_pck": false,
   "has_dll": true,
   "dependencies": [],
