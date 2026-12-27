@@ -99,8 +99,8 @@ Measured in headless deterministic simulation on frozen seed panels (`PureCsEngi
 
 | Mode | Model | Ascension | Seed Panel | Win Rate |
 | :--- | :--- | :---: | :---: | :---: |
-| **4P Co-op** | `IRONCLAD-COOP-exp3-v869.btsm` | A10 | `n = 64` paired frozen seeds | **92.2%** (`59/64`) |
-| **1P Solo (6 Specialists)** | `SOLO-*-S*.btsm` (lazy-loaded per class) | A10 | `n = 96` Panel-B (`16/class`) | **88.5%** (`85/96`) · **92.5%** ex-Fool (`74/80`) |
+| **4P Co-op** | `IRONCLAD-COOP-exp3-v869.btsm` *(trained by BotTheSpire)* | A10 | `n = 64` paired frozen seeds | **92.2%** (`59/64`) |
+| **1P Solo (6 Specialists)** | `SOLO-*-S*.btsm` *(upstream [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet) `v2.1` MIT checkpoints, converted to `.btsm` & lazy-loaded)* | A10 | `n = 96` Panel-B (`16/class`) | **88.5%** (`85/96`) · **92.5%** ex-Fool (`74/80`) |
 
 *Per-class 1P Solo A10 (`n = 16` each): Silent `16/16` (`100.0%`), Ironclad `15/16` (`93.8%`), Defect `15/16` (`93.8%`), Regent `14/16` (`87.5%`), Necrobinder `14/16` (`87.5%`), Fool `11/16` (`68.8%`). Co-op zero-shot slices: 3P A10 `81.2%` (`26/32`), 2P A10 `46.9%` (`15/32`). Full charts & honest Dread Mode stress tests: **[ARCHITECTURE.md](ARCHITECTURE.md#benchmarks-ascension-10-greedy-ema)**.*
 
@@ -121,7 +121,7 @@ BotTheSpire is an **unofficial, open-source community mod** and is **not affilia
 | Project / Asset | Role in BotTheSpire | License |
 | :--- | :--- | :--- |
 | **[`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor)** | `SpireHost` (`HostSrc`) observation encoder, vocabulary & action bridge (vendored under `mod/SpireAdvisor/`) | MIT ([LICENSE](mod/SpireAdvisor/LICENSE)) |
-| **[`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet)** | Prior SpireNet entity-Transformer architecture and reinforcement-learning foundation | MIT |
+| **[`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet)** | Entity-Graph Transformer architecture, observation schema, **and all 6 shipped 1P Solo Class Specialist (`v2.1`) checkpoints** (converted to `.btsm`) | MIT |
 | **[`pardeike/Harmony` (`Lib.Harmony`)](https://github.com/pardeike/Harmony)** | Runtime C# IL patching library (`0Harmony.dll`, provided by your STS2 install — never redistributed) | MIT |
 | **Mega Crit — *Slay the Spire 2*** | Base game, assets & APIs (`sts2.dll`, provided by your licensed Steam install — never redistributed) | Proprietary (Mega Crit) |
 | **[Godot Engine 4](https://godotengine.org/) (`GodotSharp`)** | Underlying game engine & C# bindings (`GodotSharp.dll`, provided by your STS2 install) | MIT |

@@ -8,9 +8,9 @@
   - **Pure C# `SIMD` (`BotTheSpire.PureCs`):** runs neural matrix math directly on CPU vector registers (`System.Numerics.Vector<float>`) inside STS2's `.NET 9` runtime — `0.32 ms` p50 / `1.40 ms` p95 main-thread tick; policy runs off-thread (`35.0 ms` p50 / `55.4 ms` p95).
   - **Steam Workshop Hygiene:** `0` Python, `0` EXEs, `0` P/Invokes, `0` `Process.Start`, `0` `Reflection.Emit`, `0` `unsafe` (`3/3` IL Audit CLEAN across `v0.115.0`, `v0.114.0`, `v0.111.1`).
 - **4 Local Models (Pure Numeric Weights — Zero Executable Code):**
-  - **`SpireNet` — Entity-Graph Transformer** (built on [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet), 1× RTX 4090): embeds every card, enemy, relic, potion, orb, teammate seat, map node & option as a typed entity token with relational graph edges (`edges` / `rel` attention biases) and outputs dual **Policy** (masked legal-action logits) + **Value** (calibrated `P(win)`) heads.
-    - **Co-op (`~39 MB`):** 4P A10 (**`92.2%–100%`**); sees teammate HP/intents, Campfire `Mend`, `Smart Yield`, loot & map votes.
-    - **6 Solo Specialists (`~38 MB` ea., lazy-loaded):** 1P A10 (**`88.5%`** overall / **`92.5%`** ex-Fool); powers Live Tutor & Golf Mode.
+  - **`SpireNet` — Entity-Graph Transformer** (architecture & 6 solo checkpoints from [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet), MIT): embeds every card, enemy, relic, potion, orb, teammate seat, map node & option as a typed entity token with relational graph edges (`edges` / `rel` attention biases) and outputs dual **Policy** (masked legal-action logits) + **Value** (calibrated `P(win)`) heads.
+    - **4P Co-op (`~39 MB`, trained by Bot the Spire on 1× RTX 4090):** `IRONCLAD-COOP-exp3-v869.btsm` — warm-started from YuuLuo's solo Ironclad checkpoint and trained for 4P A10 (**`92.2%–100%`**); sees teammate HP/intents, Campfire `Mend`, `Smart Yield`, loot & map votes.
+    - **6 Solo Class Specialists (`~38 MB` ea., upstream `YuuLuo/spirenet` `v2.1` MIT checkpoints converted to `.btsm` & lazy-loaded):** 1P A10 (**`88.5%`** overall / **`92.5%`** ex-Fool); powers 1P Live Tutor, BTS Dojo & Golf Mode.
     - *Caveat:* Not trained on Dread or Custom Deck modifiers (e.g. Sealed Deck) yet.
   - **Map Doodles (`SketchCNN`, `~1.6 MB` embedded, 83 classes):** Lightweight CNN trained on Google `Quick, Draw!` + STS2 map doodles (**`3.39 ms` p95**); classifies player strokes → semantic tags (bots also draw back on the map & banter via `SpireGPT`).
   - **Local Banter LLM (`SpireGPT`, `~118 MB` `Q8_0` 135M):** In-process C# decode (**`109.6 tok/s`**, async background thread, no API keys). *(Optional BYO local Ollama endpoint exists in source/Standard build only; stripped from Workshop.)*
@@ -21,21 +21,18 @@
 
 ---
 
-## Prior Art & Attribution
+## Prior Art & Attribution ("Before vs. After")
 
-Bot the Spire stands directly on prior open-source work. To keep attribution crystal clear and never claim upstream work as our own:
+Bot the Spire stands directly on prior open-source work — especially **[`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor)** and **[`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet)** (both MIT). To keep credit 100% unambiguous and never claim upstream work as our own:
 
-### Upstream Prior Art (Not Ours — Built Directly On)
-- **[`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor) (MIT):** `SpireHost` (`HostSrc`) live game-state observation & action bridge (vendored under `mod/SpireAdvisor/mod/HostSrc/` with original MIT `LICENSE`), plus the original STS2 live-advisor concept.
-- **[`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet) (MIT):** Core `SpireNet` Entity-Graph Transformer architecture, observation schema, and tokenizer design (`SpireTokenizer` / `Schema`).
-- **[`pardeike/Harmony`](https://github.com/pardeike/Harmony) (MIT):** Runtime .NET method-patching library (`Lib.Harmony`).
-- **Base Pretrained Models & Datasets:** HuggingFaceTB `SmolLM2-135M-Instruct` (Apache 2.0, base weights for `SpireGPT`), `Qwen2.5-32B-AWQ` (teacher distillation), and Google `Quick, Draw!` (CC-BY 4.0, base dataset for `SketchCNN`).
-- **Game & Toolchain:** Mega Crit's *Slay the Spire 2* (unofficial community mod — not affiliated with or endorsed by Mega Crit), Godot 4, .NET 9, and Lean 4.
-
-### Original Work Built On Top in Bot the Spire
-- **Multiplayer Co-op Extension & Training:** Extended observations, actions, and RL training to 2P–4P co-op (teammate HP/intents, Campfire `Mend` targeting, `Smart Yield`, virtual-seat Steam/ENet co-op hosting) plus the 6 lazy-loaded 1P Solo Class Specialists.
-- **Pure C# SIMD In-Process Runtime (`BotTheSpire.PureCs`):** Zero-Python, zero-ONNX-Runtime, zero-P/Invoke managed C# inference engines for `SpireNet` (`.btsm`), `SketchCNN` (`.btsk`), and `SpireGPT` (`.sgpt`).
-- **Mod UX, Personality & Verification:** Native STS2 overlays, Golf Mode + Mulligan, Per-Surface Toggles, BTS Dojo, Film Room / Fumble Cards, `SafeRegretProjector` / Hawkes banter / Chemistry, `SketchCNN` map-doodle reactions, and the 12 Lean 4 formal specifications + Workshop IL/ABI audit tooling.
+| Layer | Before — Upstream Prior Art (NOT Ours) | After — Original Work Built in Bot the Spire |
+| :--- | :--- | :--- |
+| **Game Bridge & Hooks** | **[`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor) (`SpireHost`, MIT):** STS2 observation/action bridge (vendored under `mod/SpireAdvisor/` with MIT `LICENSE`) + original 1P live-advisor concept; **[`pardeike/Harmony`](https://github.com/pardeike/Harmony) (MIT)** for IL patching | **Co-op & Full In-Game UX:** Virtual AI seats over native Steam/ENet, `Smart Yield`, Golf Mode + Mulligan, Per-Surface Toggles, BTS Dojo, Film Room / Fumble Cards, native Settings tab, crash/bug reporter |
+| **1P Solo Models (`88.5%` A10)** | **[`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet) `v2.1` (MIT):** All **6 shipped Solo Class Specialist checkpoints** (`SOLO-*-S*.btsm`) + Entity-Graph Transformer architecture & tokenizer (`SpireTokenizer` / `Schema`) | **Pure-C# `.btsm` Conversion & Lazy Loader:** Converted YuuLuo's 6 MIT checkpoints into `.btsm` format, lazy-loaded per class inside STS2 (`0 MB` RAM until used) |
+| **4P Co-op Model (`92.2%–100%` A10)** | Upstream `v2.1` checkpoints were 1P-only with zero-initialized co-op hooks | **Trained by Bot the Spire (1× RTX 4090):** `IRONCLAD-COOP-exp3-v869.btsm` — warm-started from `IRONCLAD-S49` and trained for 2P–4P co-op via multi-class distillation + co-op PPO (`Mend`, teammate intents, simultaneous turns, shared loot/map votes) |
+| **Inference Runtime** | Python / PyTorch / ONNX Runtime sidecar server | **`BotTheSpire.PureCs` (100% Pure C# SIMD):** Written from scratch in managed `.NET 9` (`0` Python, `0` EXEs, `0` P/Invokes, `0.32 ms` p50 main-thread tick, `3/3` Workshop IL CLEAN) |
+| **Banter, Doodles & Personalities** | Base weights/datasets: HuggingFaceTB `SmolLM2-135M-Instruct` (Apache 2.0), `Qwen2.5-32B-AWQ`, Google `Quick, Draw!` (CC-BY 4.0) | **`SpireGPT` (135M Q8_0)** fine-tuned for STS2 co-op banter + **`SketchCNN v2`** trained on `Quick, Draw!` & STS2 map doodles + `SafeRegretProjector` / Hawkes banter / squad chemistry |
+| **Verification & Safety** | Mega Crit *Slay the Spire 2* (unofficial community mod — not affiliated with Mega Crit), Godot 4, .NET 9, Lean 4 | **12 Lean 4 Formal Specs (`0` `sorry`, 214 theorems, 420 conformance vectors)** + Workshop IL/ABI Audit + Live-STS2 SRE Harness |
 
 ---
 
