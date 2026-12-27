@@ -2,24 +2,21 @@
 
 ## 30-Second Walkthrough
 
-- **How it hooks into *Slay the Spire 2* (zero external processes):**
-  - Builds on [`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor)'s `SpireHost` observation/action bridge (MIT) plus [Harmony](https://github.com/pardeike/Harmony) patches inside STS2's own .NET 9 Godot process.
-  - Zero Python, zero external `.exe`s, zero P/Invokes, zero `Process.Start`, zero `System.Reflection.Emit`, and zero `unsafe` blocks in Steam Workshop builds (`3/3` Workshop IL Audit CLEAN across `v0.115.0`, `v0.114.0`, and `v0.111.1`).
-  - Runs 100% pure managed C# SIMD (`BotTheSpire.PureCs`, `System.Numerics.Vector<float>`): **`0.32 ms` p50 / `1.40 ms` p95** main-thread `bot_tick`, with policy inference offloaded to background threads (**`35.0 ms` p50 / `55.4 ms` p95**).
-- **The 4-part local stack (pure numeric tensor files, zero executable code):**
-  1. **RL Policy + Value Network (`SpireNet`, `.btsm`, built on [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet) entity-attention transformer):**
-     - **Co-op Model** (`IRONCLAD-COOP-exp3-v869.btsm`, ~39 MB, 4P Ascension 10, trained on 1× RTX 4090) — drives AI teammates in 2P–4P co-op (sees teammate HP/intent/actions, Campfire `Mend` targeting, `Smart Yield` waiting on Vulnerable/debuffs and human actions, shared loot and map voting).
-     - **6 Solo Class Specialists** (`SOLO-*-S*.btsm`, ~37–39 MB each, lazy-loaded per class in 1P Solo & BTS Dojo) — drives the 1P Grandmaster Live Tutor and Golf Mode.
-     - *Honest caveat:* **not trained on Dread Mode modifiers/bosses or Custom Deck modifiers (such as Sealed Deck) yet** — Dread currently trips up the bots sharply and is next on the retraining roadmap.
-  2. **Map / Doodle Recognizer (`SketchCNN`, `sketch_cnn_v2.btsk`, ~1.6 MB embedded, 83 classes):**
-     - Lightweight CNN trained on Google `Quick, Draw!` (CC-BY 4.0) + STS2 map doodles (`1.91 ms` p50 / `3.39 ms` p95) so bots recognize what you draw on the map and react in banter and pathing.
-  3. **Local Banter LLM (`SpireGPT`, `spiregpt-135m-q8_0-v11.sgpt`, ~118 MB `Q8_0`, pruned 16k vocab):**
-     - Runs 100% locally in-process in pure C# (distilled for STS2 co-op banter, `109.6 tok/s` decode, `1.80 s` p95 async background reply, `84.9 ms` cold load, zero API keys, zero internet).
-     - *Build distinction:* an optional BYO local Ollama/OpenAI HTTP voice endpoint (`HttpLlmVoice.cs`) exists **only** in the open-source Standard build and is stripped from Steam Workshop builds (`0` `System.Net.Http` references).
-  4. **Human-Like Personality & Formally Verified Tutor Semantics Layer:**
-     - `SafeRegretProjector` (`Bot Temperature T` + `Max Regret Cap ε`: bounds per-move combat drop `ΔP(win) ≤ ε` so bots sample distinct styles without throwing guaranteed wins), `1/f` pink-noise mood drift (`PinkNoiseBank`), `4×4` Multivariate Hawkes banter pacing (`SocialHawkesProcess`), and `BotChemistryEngine` relationships/clapbacks.
-     - **Formally verified in Lean 4** (`formal/lean/BotTheSpireSpec/`, 12 specs, 214 theorems, `0` `sorry`, `0` custom axioms, `0` `native_decide`, **420 golden conformance vectors** cross-checked in C# & Python — including `71` `TutorSemantics`, `12` `TutorVisibility`, and `12` `SafeRegret` vectors). Lean 4 proves display/masking/aggregation, safe-regret, and negotiation semantics; `--audit-il` separately verifies Workshop binary safety.
-- **Security & Privacy:** Zero background telemetry, zero hidden seed/draw peeking (public game state only), single opt-in `Bug` button (`<= 10 MB` redacted zip, 30-day auto-delete), and native STS2 Steam/ENet co-op transport — see **[SECURITY.md](SECURITY.md)**.
+- **In-Process Engine (Zero External Processes):**
+  - Hooks STS2 (`.NET 9` / Godot) via `SpireHost` ([`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor), MIT) + [Harmony](https://github.com/pardeike/Harmony) patches.
+  - Pure managed C# SIMD (`BotTheSpire.PureCs`): **`0.32 ms` p50 / `1.40 ms` p95** main-thread tick; policy runs off-thread (**`35.0 ms` p50 / `55.4 ms` p95**).
+  - Steam Workshop build: **`0` Python, `0` EXEs, `0` P/Invokes, `0` `Process.Start`, `0` `Reflection.Emit`, `0` `unsafe`** (`3/3` IL Audit CLEAN across `v0.115.0`, `v0.114.0`, `v0.111.1`).
+- **4 Local Models (Pure Numeric Weights — Zero Executable Code):**
+  - **RL Policy + Value (`SpireNet` entity-attention transformer, built on [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet), trained on 1× RTX 4090):**
+    - **Co-op (`~39 MB`):** 4P A10 (**`92.2%–100%`**); sees teammate HP/intents, Campfire `Mend`, `Smart Yield`, loot & map votes.
+    - **6 Solo Specialists (`~38 MB` ea., lazy-loaded):** 1P A10 (**`88.5%`** overall / **`92.5%`** ex-Fool); powers Live Tutor & Golf Mode.
+    - *Caveat:* Not trained on Dread or Custom Deck modifiers (e.g. Sealed Deck) yet.
+  - **Map Doodles (`SketchCNN`, `~1.6 MB` embedded, 83 classes):** Lightweight CNN trained on Google `Quick, Draw!` + STS2 map doodles (**`3.39 ms` p95**); classifies player strokes → semantic tags (bots also draw back on the map & banter via `SpireGPT`).
+  - **Local Banter LLM (`SpireGPT`, `~118 MB` `Q8_0` 135M):** In-process C# decode (**`109.6 tok/s`**, async background thread, no API keys). *(Optional BYO local Ollama endpoint exists in source/Standard build only; stripped from Workshop.)*
+  - **Personality & Verified Logic:**
+    - `SafeRegretProjector` (`T`, `ε` regret cap), `1/f` mood drift, Hawkes banter pacing, squad chemistry.
+    - **Lean 4 specs (`0` `sorry`, 12 specs, 214 theorems, 420 conformance vectors):** proves Tutor display/masking/regret rules; `--audit-il` separately verifies Workshop binary safety.
+- **Privacy & Net:** Public game state only (no seed/draw peeking), `0` background telemetry, native Steam/ENet co-op, 1 opt-in `Bug` button (`<= 10 MB` redacted zip, 30-day auto-delete) → **[SECURITY.md](SECURITY.md)**.
 
 ---
 
