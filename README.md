@@ -2,6 +2,9 @@
 
 > **Play 2P–4P Co-op *Slay the Spire 2* solo with 1–3 RL-trained AI teammates, team up with Steam friends + AI bots, or train solo with an offline Grandmaster Live Tutor — 100% pure managed C# inside the real 3D game client.**
 
+- **🎬 5-Minute Walkthrough Video:** https://www.youtube.com/watch?v=yngqc9YJM1Q
+- **🧩 1-Click Steam Workshop (Mega Crit Scanner Approved):** https://steamcommunity.com/sharedfiles/filedetails/?id=3864044787
+
 **Bot the Spire** (`v0.9.5`) runs entirely in-process on .NET 9 (`System.Numerics.Vector<float>` SIMD) with **zero Python, zero external binaries, zero `Process.Start`, zero OS shell launch calls, zero P/Invokes, zero `System.Reflection.Emit`, zero `System.Runtime.Loader`, and zero `unsafe` blocks** in Steam Workshop builds. Supports *Slay the Spire 2* `v0.115.0`, `v0.114.0`, and `v0.111.1`.
 
 ---
@@ -67,7 +70,7 @@ Zero pickled Python, zero ONNX Runtime native libraries, and zero executable cod
 
 ### Option 1: Steam Workshop (Recommended — 1 Click)
 
-Subscribe to [**Bot the Spire** on the *Slay the Spire 2* Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864044787) (Early Access — **Approved** by Mega Crit's automated Steam Workshop security scanner). Currently listed as **unlisted** until the Early Access launch announcement; once public, Steam handles installation and updates automatically.
+Subscribe to [**Bot the Spire** on the *Slay the Spire 2* Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864044787) (Early Access — **Approved** by Mega Crit's automated Steam Workshop security scanner). Steam handles installation and updates automatically.
 
 ### Option 2: Manual GitHub Release Install
 
