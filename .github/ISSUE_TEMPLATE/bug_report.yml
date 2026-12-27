@@ -1,0 +1,68 @@
+name: "🐞 Bug Report"
+description: "Report a bug in BotTheSpire (combat AI, Live Tutor, Co-op, Dread Mode, UI, or crashes)"
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: dropdown
+    id: sts2_version
+    attributes:
+      label: STS2 Version
+      description: Which Slay the Spire 2 branch were you running?
+      options:
+        - "Stable (v0.111.1)"
+        - "Beta (v0.115.0)"
+        - "Other / Prior Beta (v0.114.0)"
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: BotTheSpire Mod Version
+      description: Version string or git SHA shown in-game or in BotTheSpire.log (e.g. v0.2.x)
+      placeholder: "v0.2.x"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game Mode
+      description: Which BotTheSpire mode were you playing?
+      options:
+        - "Solo"
+        - "Dojo"
+        - "Co-op"
+        - "Dread"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior, crash, or visual glitch.
+      placeholder: "Example: After ending turn on Floor 12 with 0 energy, ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What actions led up to the issue? Include character/seed/floor if known.
+      placeholder: |
+        1. Start a Co-op run as Ironclad + Defect...
+        2. Play card X targeting enemy Y...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Attach bug_report.zip or BotTheSpire.log!"
+      description: Drag and drop your `bug_report.zip` or `BotTheSpire.log` directly into this box (or paste the relevant stack trace).
+      placeholder: "Drop bug_report.zip or BotTheSpire.log here..."
+    validations:
+      required: false

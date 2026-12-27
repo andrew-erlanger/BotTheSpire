@@ -1,0 +1,292 @@
+{
+  "spec": "BotTheSpireSpec.DojoSave",
+  "theorems": ["dojo_or_coop_never_resolves_to_vanilla_1p", "vanilla_1p_iff_pure_vanilla", "slot_files_one_to_one", "dojo_save_never_overwrites_vanilla_1p", "dojo_delete_never_touches_vanilla_1p", "isolated_implies_distinct", "canonical_dojo_save_isolated", "legacy_migration_never_touches_vanilla_1p", "vanilla_save_edit_never_changes_dojo_seed", "primary_seed_takes_precedence"],
+  "slotVectors": [
+    {
+      "isSpireDojoActive": false,
+      "isLocalCoopAiActive": false,
+      "isMultiplayer": false,
+      "expected": {
+        "slot": "VanillaSingleplayer",
+        "slotId": 0,
+        "shouldRedirectNativeSingleplayerSaveToDojo": false,
+        "shouldAllowNativeSingleplayerSaveDeletion": true,
+        "nativeSaveRunWritesVanilla1p": true,
+        "nativeDeleteTouchesVanilla1p": true
+      }
+    },
+    {
+      "isSpireDojoActive": false,
+      "isLocalCoopAiActive": false,
+      "isMultiplayer": true,
+      "expected": {
+        "slot": "VanillaOrHybridMultiplayer",
+        "slotId": 1,
+        "shouldRedirectNativeSingleplayerSaveToDojo": false,
+        "shouldAllowNativeSingleplayerSaveDeletion": true,
+        "nativeSaveRunWritesVanilla1p": true,
+        "nativeDeleteTouchesVanilla1p": true
+      }
+    },
+    {
+      "isSpireDojoActive": false,
+      "isLocalCoopAiActive": true,
+      "isMultiplayer": false,
+      "expected": {
+        "slot": "CoopAiSquad",
+        "slotId": 2,
+        "shouldRedirectNativeSingleplayerSaveToDojo": false,
+        "shouldAllowNativeSingleplayerSaveDeletion": true,
+        "nativeSaveRunWritesVanilla1p": true,
+        "nativeDeleteTouchesVanilla1p": true
+      }
+    },
+    {
+      "isSpireDojoActive": false,
+      "isLocalCoopAiActive": true,
+      "isMultiplayer": true,
+      "expected": {
+        "slot": "CoopAiSquad",
+        "slotId": 2,
+        "shouldRedirectNativeSingleplayerSaveToDojo": false,
+        "shouldAllowNativeSingleplayerSaveDeletion": true,
+        "nativeSaveRunWritesVanilla1p": true,
+        "nativeDeleteTouchesVanilla1p": true
+      }
+    },
+    {
+      "isSpireDojoActive": true,
+      "isLocalCoopAiActive": false,
+      "isMultiplayer": false,
+      "expected": {
+        "slot": "SpireDojo",
+        "slotId": 3,
+        "shouldRedirectNativeSingleplayerSaveToDojo": true,
+        "shouldAllowNativeSingleplayerSaveDeletion": false,
+        "nativeSaveRunWritesVanilla1p": false,
+        "nativeDeleteTouchesVanilla1p": false
+      }
+    },
+    {
+      "isSpireDojoActive": true,
+      "isLocalCoopAiActive": false,
+      "isMultiplayer": true,
+      "expected": {
+        "slot": "SpireDojo",
+        "slotId": 3,
+        "shouldRedirectNativeSingleplayerSaveToDojo": true,
+        "shouldAllowNativeSingleplayerSaveDeletion": false,
+        "nativeSaveRunWritesVanilla1p": false,
+        "nativeDeleteTouchesVanilla1p": false
+      }
+    },
+    {
+      "isSpireDojoActive": true,
+      "isLocalCoopAiActive": true,
+      "isMultiplayer": false,
+      "expected": {
+        "slot": "SpireDojo",
+        "slotId": 3,
+        "shouldRedirectNativeSingleplayerSaveToDojo": true,
+        "shouldAllowNativeSingleplayerSaveDeletion": false,
+        "nativeSaveRunWritesVanilla1p": false,
+        "nativeDeleteTouchesVanilla1p": false
+      }
+    },
+    {
+      "isSpireDojoActive": true,
+      "isLocalCoopAiActive": true,
+      "isMultiplayer": true,
+      "expected": {
+        "slot": "SpireDojo",
+        "slotId": 3,
+        "shouldRedirectNativeSingleplayerSaveToDojo": true,
+        "shouldAllowNativeSingleplayerSaveDeletion": false,
+        "nativeSaveRunWritesVanilla1p": false,
+        "nativeDeleteTouchesVanilla1p": false
+      }
+    }
+  ],
+  "pathVectors": [
+    {
+      "id": "unix_data_dir",
+      "dataDir": "/data/bts",
+      "expected": {
+        "savedDojoRunPath": "/data/bts/saved_dojo_run.json",
+        "savedAiRunPath": "/data/bts/saved_ai_run.json",
+        "dojoSeedPath": "/data/bts/dojo_seed.txt",
+        "legacyFightClubSeedPath": "/data/bts/fight_club_seed.txt"
+      }
+    },
+    {
+      "id": "data_dir_with_spaces",
+      "dataDir": "/Users/player/Library/Application Support/BotTheSpire",
+      "expected": {
+        "savedDojoRunPath": "/Users/player/Library/Application Support/BotTheSpire/saved_dojo_run.json",
+        "savedAiRunPath": "/Users/player/Library/Application Support/BotTheSpire/saved_ai_run.json",
+        "dojoSeedPath": "/Users/player/Library/Application Support/BotTheSpire/dojo_seed.txt",
+        "legacyFightClubSeedPath": "/Users/player/Library/Application Support/BotTheSpire/fight_club_seed.txt"
+      }
+    },
+    {
+      "id": "null_data_dir",
+      "dataDir": null,
+      "expected": {
+        "savedDojoRunPath": "",
+        "savedAiRunPath": "",
+        "dojoSeedPath": "",
+        "legacyFightClubSeedPath": ""
+      }
+    },
+    {
+      "id": "empty_data_dir",
+      "dataDir": "",
+      "expected": {
+        "savedDojoRunPath": "",
+        "savedAiRunPath": "",
+        "dojoSeedPath": "",
+        "legacyFightClubSeedPath": ""
+      }
+    },
+    {
+      "id": "whitespace_data_dir",
+      "dataDir": "   ",
+      "expected": {
+        "savedDojoRunPath": "",
+        "savedAiRunPath": "",
+        "dojoSeedPath": "",
+        "legacyFightClubSeedPath": ""
+      }
+    }
+  ],
+  "isolationVectors": [
+    {
+      "id": "canonical_paths_isolated",
+      "dojoSavePath": "/data/bts/saved_dojo_run.json",
+      "vanillaSavePath": "/saves/steam/76561198000000000/current_run.save",
+      "aiSquadSavePath": "/data/bts/saved_ai_run.json",
+      "expectedIsolated": true
+    },
+    {
+      "id": "dojo_equals_vanilla_rejected",
+      "dojoSavePath": "/data/bts/saved_dojo_run.json",
+      "vanillaSavePath": "/data/bts/saved_dojo_run.json",
+      "aiSquadSavePath": "/data/bts/saved_ai_run.json",
+      "expectedIsolated": false
+    },
+    {
+      "id": "case_insensitive_vanilla_collision_rejected",
+      "dojoSavePath": "/data/bts/saved_dojo_run.json",
+      "vanillaSavePath": "/DATA/BTS/SAVED_DOJO_RUN.JSON",
+      "aiSquadSavePath": null,
+      "expectedIsolated": false
+    },
+    {
+      "id": "dojo_equals_ai_squad_rejected",
+      "dojoSavePath": "/data/bts/saved_dojo_run.json",
+      "vanillaSavePath": "/saves/steam/76561198000000000/current_run.save",
+      "aiSquadSavePath": "/data/bts/saved_dojo_run.json",
+      "expectedIsolated": false
+    },
+    {
+      "id": "wrong_dojo_file_name_rejected",
+      "dojoSavePath": "/data/bts/current_run.save",
+      "vanillaSavePath": "/saves/steam/76561198000000000/current_run.save",
+      "aiSquadSavePath": null,
+      "expectedIsolated": false
+    },
+    {
+      "id": "ai_file_name_as_dojo_rejected",
+      "dojoSavePath": "/data/bts/saved_ai_run.json",
+      "vanillaSavePath": "/saves/steam/76561198000000000/current_run.save",
+      "aiSquadSavePath": null,
+      "expectedIsolated": false
+    },
+    {
+      "id": "null_dojo_path_fails_closed",
+      "dojoSavePath": null,
+      "vanillaSavePath": "/saves/steam/76561198000000000/current_run.save",
+      "aiSquadSavePath": null,
+      "expectedIsolated": false
+    },
+    {
+      "id": "null_vanilla_and_ai_isolated",
+      "dojoSavePath": "/data/bts/saved_dojo_run.json",
+      "vanillaSavePath": null,
+      "aiSquadSavePath": null,
+      "expectedIsolated": true
+    },
+    {
+      "id": "uppercase_dojo_file_name_accepted",
+      "dojoSavePath": "/data/bts/SAVED_DOJO_RUN.JSON",
+      "vanillaSavePath": "/saves/steam/76561198000000000/current_run.save",
+      "aiSquadSavePath": "/data/bts/saved_ai_run.json",
+      "expectedIsolated": true
+    },
+    {
+      "id": "vanilla_same_dir_different_file_isolated",
+      "dojoSavePath": "/data/bts/saved_dojo_run.json",
+      "vanillaSavePath": "/data/bts/current_run.save",
+      "aiSquadSavePath": "/data/bts/saved_ai_run.json",
+      "expectedIsolated": true
+    }
+  ],
+  "seedMigrationVectors": [
+    {
+      "id": "primary_seed_trimmed",
+      "dataDirIsBlank": false,
+      "dojoSeedContents": "DOJO-42\n",
+      "legacyFightClubSeedContents": null,
+      "expectedSeed": "DOJO-42",
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    },
+    {
+      "id": "legacy_fallback_trimmed",
+      "dataDirIsBlank": false,
+      "dojoSeedContents": null,
+      "legacyFightClubSeedContents": "  FC-7  ",
+      "expectedSeed": "FC-7",
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    },
+    {
+      "id": "blank_primary_falls_back_to_legacy",
+      "dataDirIsBlank": false,
+      "dojoSeedContents": "   \n",
+      "legacyFightClubSeedContents": "FC-9",
+      "expectedSeed": "FC-9",
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    },
+    {
+      "id": "primary_takes_precedence_over_legacy",
+      "dataDirIsBlank": false,
+      "dojoSeedContents": "DOJO-1",
+      "legacyFightClubSeedContents": "FC-2",
+      "expectedSeed": "DOJO-1",
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    },
+    {
+      "id": "both_missing_returns_null",
+      "dataDirIsBlank": false,
+      "dojoSeedContents": null,
+      "legacyFightClubSeedContents": null,
+      "expectedSeed": null,
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    },
+    {
+      "id": "both_blank_returns_null",
+      "dataDirIsBlank": false,
+      "dojoSeedContents": " ",
+      "legacyFightClubSeedContents": "\t\n",
+      "expectedSeed": null,
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    },
+    {
+      "id": "blank_data_dir_returns_null",
+      "dataDirIsBlank": true,
+      "dojoSeedContents": "DOJO-X",
+      "legacyFightClubSeedContents": "FC-X",
+      "expectedSeed": null,
+      "touchedFiles": ["dojo_seed.txt", "fight_club_seed.txt"]
+    }
+  ]
+}

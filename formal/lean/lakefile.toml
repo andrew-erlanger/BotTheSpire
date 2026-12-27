@@ -1,0 +1,10 @@
+name = "BotTheSpireSpec"
+version = "0.1.0"
+defaultTargets = ["BotTheSpireSpec", "emit-vectors"]
+
+[[lean_lib]]
+name = "BotTheSpireSpec"
+
+[[lean_exe]]
+name = "emit-vectors"
+root = "EmitVectors"

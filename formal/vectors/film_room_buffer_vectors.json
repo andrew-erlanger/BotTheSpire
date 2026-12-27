@@ -1,0 +1,1049 @@
+{
+  "spec": "BotTheSpireSpec.FilmRoomBuffer",
+  "theorems": ["capacity_invariant", "manual_clip_never_deduped", "f9_spam_keeps_every_clip", "manual_clip_never_overwritten_by_dedupe", "eviction_never_drops_protected", "three_protected_slots_preserved", "manual_clip_always_survives_add", "wf_invariant"],
+  "traceVectors": [
+    {
+      "id": "f9_spam_same_floor_keeps_all_five",
+      "description": "5 F9 ManualClips on the same floor/seat are all kept (never deduplicated)",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 2,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 3,
+            "orderedMoments": [{"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 4,
+            "manualClipCount": 4,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m5",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 5,
+            "orderedMoments": [{"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f9_spam_overflow_keeps_most_recent",
+      "description": "7 same-floor F9 clips: oldest equal-strength clips are evicted, the newest always survives",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 2,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 3,
+            "orderedMoments": [{"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 4,
+            "manualClipCount": 4,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m5",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 5,
+            "orderedMoments": [{"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m6",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 5,
+            "orderedMoments": [{"id": "m6", "sequenceId": 6, "hasScreenshot": false}, {"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m7",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 10,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 5,
+            "orderedMoments": [{"id": "m7", "sequenceId": 7, "hasScreenshot": false}, {"id": "m6", "sequenceId": 6, "hasScreenshot": false}, {"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dedupe_non_manual_keeps_stronger",
+      "description": "Same (Floor, Seat, Kind) SoloFumble: stronger replaces, weaker is rejected",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "SoloFumble",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 20,
+            "deltaPp": -18,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "SoloFumble",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 30,
+            "deltaPp": -25,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "SoloFumble",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 25,
+            "deltaPp": -40,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": false,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dedupe_inherits_screenshot",
+      "description": "Stronger duplicate without a screenshot inherits the existing screenshot",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ClutchPlay",
+            "floor": 4,
+            "seatIndex": 0,
+            "scorePriority": 15,
+            "deltaPp": 16,
+            "hasScreenshot": true
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": true}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "ClutchPlay",
+            "floor": 4,
+            "seatIndex": 0,
+            "scorePriority": 18,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": true}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dedupe_equal_strength_newer_wins",
+      "description": "Equal priority and |delta| duplicate: newer SequenceId wins the tie",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "BotCrime",
+            "floor": 6,
+            "seatIndex": 2,
+            "scorePriority": 12,
+            "deltaPp": -14,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "BotCrime",
+            "floor": 6,
+            "seatIndex": 2,
+            "scorePriority": 12,
+            "deltaPp": 14,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "protected_slots_survive_eviction",
+      "description": "Weak SoloFumble, BotCrime and ManualClip survive while strong unprotected clutches are evicted",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "SoloFumble",
+            "floor": 1,
+            "seatIndex": 0,
+            "scorePriority": 5,
+            "deltaPp": -16,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "BotCrime",
+            "floor": 2,
+            "seatIndex": 1,
+            "scorePriority": 4,
+            "deltaPp": -13,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 1,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ClutchPlay",
+            "floor": 4,
+            "seatIndex": 0,
+            "scorePriority": 50,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 4,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m5",
+            "kind": "ClutchPlay",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 60,
+            "deltaPp": 22,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m6",
+            "kind": "ClutchPlay",
+            "floor": 6,
+            "seatIndex": 0,
+            "scorePriority": 70,
+            "deltaPp": 25,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m6", "sequenceId": 6, "hasScreenshot": false}, {"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m7",
+            "kind": "MapDefacement",
+            "floor": 7,
+            "seatIndex": 0,
+            "scorePriority": 80,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m7", "sequenceId": 7, "hasScreenshot": false}, {"id": "m6", "sequenceId": 6, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "coop_human_fumble_protected_without_solo",
+      "description": "With no SoloFumble, the strongest CoopHumanFumble is protected",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "CoopHumanFumble",
+            "floor": 1,
+            "seatIndex": 1,
+            "scorePriority": 2,
+            "deltaPp": -15,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "ClutchPlay",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 50,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ClutchPlay",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 55,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ClutchPlay",
+            "floor": 4,
+            "seatIndex": 0,
+            "scorePriority": 60,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 4,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m5",
+            "kind": "ClutchPlay",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 65,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m6",
+            "kind": "ClutchPlay",
+            "floor": 6,
+            "seatIndex": 0,
+            "scorePriority": 70,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m6", "sequenceId": 6, "hasScreenshot": false}, {"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "solo_fumble_preferred_over_coop",
+      "description": "When a SoloFumble exists, a weaker CoopHumanFumble is NOT protected",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "SoloFumble",
+            "floor": 1,
+            "seatIndex": 0,
+            "scorePriority": 3,
+            "deltaPp": -15,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "CoopHumanFumble",
+            "floor": 2,
+            "seatIndex": 1,
+            "scorePriority": 1,
+            "deltaPp": -16,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ClutchPlay",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 50,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ClutchPlay",
+            "floor": 4,
+            "seatIndex": 0,
+            "scorePriority": 55,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 4,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m5",
+            "kind": "ClutchPlay",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 60,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}, {"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m6",
+            "kind": "ClutchPlay",
+            "floor": 6,
+            "seatIndex": 0,
+            "scorePriority": 65,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 5,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m6", "sequenceId": 6, "hasScreenshot": false}, {"id": "m5", "sequenceId": 5, "hasScreenshot": false}, {"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "capacity_one_protects_only_latest_manual",
+      "description": "Capacity 1: protection is bounded by capacity (latest ManualClip wins)",
+      "capacity": 1,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ClutchPlay",
+            "floor": 1,
+            "seatIndex": 0,
+            "scorePriority": 50,
+            "deltaPp": 20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "ManualClip",
+            "floor": 1,
+            "seatIndex": 0,
+            "scorePriority": 1,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "SoloFumble",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 99,
+            "deltaPp": -30,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": false,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ManualClip",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 1,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "capacity_three_full_protection_rejects_strong_clutch",
+      "description": "Capacity 3 filled by the 3 protected kinds rejects even a very strong ClutchPlay",
+      "capacity": 3,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ManualClip",
+            "floor": 1,
+            "seatIndex": 0,
+            "scorePriority": 1,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "SoloFumble",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 5,
+            "deltaPp": -15,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "BotCrime",
+            "floor": 3,
+            "seatIndex": 1,
+            "scorePriority": 4,
+            "deltaPp": -12,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "ClutchPlay",
+            "floor": 4,
+            "seatIndex": 0,
+            "scorePriority": 99,
+            "deltaPp": 30,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": false,
+            "count": 3,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_floor_different_seat_not_deduped",
+      "description": "Same floor + kind but different seats are distinct moments",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "CoopHumanFumble",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 20,
+            "deltaPp": -15,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "CoopHumanFumble",
+            "floor": 2,
+            "seatIndex": 1,
+            "scorePriority": 20,
+            "deltaPp": -15,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "CoopHumanFumble",
+            "floor": 2,
+            "seatIndex": 1,
+            "scorePriority": 25,
+            "deltaPp": -20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "manual_and_non_manual_same_floor_coexist",
+      "description": "ManualClip never deduplicates against non-manual moments on the same floor",
+      "capacity": 5,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ManualClip",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 1,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "BotCrime",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 12,
+            "deltaPp": -12,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 1,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ManualClip",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 1,
+            "deltaPp": 0,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 2,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m4",
+            "kind": "BotCrime",
+            "floor": 5,
+            "seatIndex": 0,
+            "scorePriority": 30,
+            "deltaPp": -20,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 3,
+            "manualClipCount": 2,
+            "orderedMoments": [{"id": "m4", "sequenceId": 4, "hasScreenshot": false}, {"id": "m3", "sequenceId": 3, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abs_delta_breaks_priority_tie_on_eviction",
+      "description": "Equal priority: the smallest |delta| unprotected moment is evicted",
+      "capacity": 2,
+      "steps": [
+        {
+          "add": {
+            "id": "m1",
+            "kind": "ClutchPlay",
+            "floor": 1,
+            "seatIndex": 0,
+            "scorePriority": 40,
+            "deltaPp": 10,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 1,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m2",
+            "kind": "MapDefacement",
+            "floor": 2,
+            "seatIndex": 0,
+            "scorePriority": 40,
+            "deltaPp": -30,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": true,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        },
+        {
+          "add": {
+            "id": "m3",
+            "kind": "ClutchPlay",
+            "floor": 3,
+            "seatIndex": 0,
+            "scorePriority": 40,
+            "deltaPp": 5,
+            "hasScreenshot": false
+          },
+          "expected": {
+            "returned": false,
+            "count": 2,
+            "manualClipCount": 0,
+            "orderedMoments": [{"id": "m2", "sequenceId": 2, "hasScreenshot": false}, {"id": "m1", "sequenceId": 1, "hasScreenshot": false}]
+          }
+        }
+      ]
+    }
+  ]
+}

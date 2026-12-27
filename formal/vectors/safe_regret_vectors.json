@@ -1,0 +1,402 @@
+{
+  "spec": "BotTheSpireSpec.SafeRegret",
+  "theorems": ["safe_mode_never_exceeds_ceiling", "safe_subtle_hard_150bp_ceiling", "chaos_off_zero_regret", "nonsensical_never_chosen_over_optimal"],
+  "vectors": [
+    {
+      "id": "chaos_off_clamps_huge_tilt",
+      "description": "ChaosOff (0) ignores +50.0 personality tilt and picks strict optimal (0 bp regret)",
+      "personalityChaos": 0,
+      "impulseTier": 2,
+      "candidates": [
+        {
+          "pwinBp": 7200,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 7150,
+          "rawLogitMilli": 900,
+          "tiltMilli": 50000,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6800,
+          "rawLogitMilli": 500,
+          "tiltMilli": 90000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 0,
+        "optimalIndex": 0,
+        "bestBp": 7200,
+        "chosenBp": 7200,
+        "regretBp": 0,
+        "budgetBp": 0,
+        "admissibleCount": 1,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "safe_mode_allows_within_150bp",
+      "description": "Safe Mode (ChaosSubtle=1) allows tilted action with 120 bp <= 150 bp regret",
+      "personalityChaos": 1,
+      "impulseTier": 0,
+      "candidates": [
+        {
+          "pwinBp": 7000,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6880,
+          "rawLogitMilli": 900,
+          "tiltMilli": 1500,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6500,
+          "rawLogitMilli": 500,
+          "tiltMilli": 50000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 1,
+        "optimalIndex": 0,
+        "bestBp": 7000,
+        "chosenBp": 6880,
+        "regretBp": 120,
+        "budgetBp": 150,
+        "admissibleCount": 2,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "safe_mode_exact_150bp_boundary_allowed",
+      "description": "Safe Mode (ChaosSubtle=1) allows exact 150 bp (1.50pp) boundary",
+      "personalityChaos": 1,
+      "impulseTier": 0,
+      "candidates": [
+        {
+          "pwinBp": 7000,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6850,
+          "rawLogitMilli": 800,
+          "tiltMilli": 2000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 1,
+        "optimalIndex": 0,
+        "bestBp": 7000,
+        "chosenBp": 6850,
+        "regretBp": 150,
+        "budgetBp": 150,
+        "admissibleCount": 2,
+        "wasClamped": false
+      }
+    },
+    {
+      "id": "safe_mode_clamps_151bp_throw_even_on_tail_spike",
+      "description": "Safe Mode (ChaosSubtle=1) strictly clamps 151 bp (1.51pp) throw even under TailSpike + +80.0 tilt",
+      "personalityChaos": 1,
+      "impulseTier": 2,
+      "candidates": [
+        {
+          "pwinBp": 7000,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6849,
+          "rawLogitMilli": 950,
+          "tiltMilli": 80000,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 5000,
+          "rawLogitMilli": 200,
+          "tiltMilli": 99000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 0,
+        "optimalIndex": 0,
+        "bestBp": 7000,
+        "chosenBp": 7000,
+        "regretBp": 0,
+        "budgetBp": 150,
+        "admissibleCount": 1,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "spicy_mode_allows_480bp_clamps_550bp",
+      "description": "Spicy Mode (ChaosSpicy=2, 500 bp) allows 480 bp play while clamping 550 bp throw",
+      "personalityChaos": 2,
+      "impulseTier": 1,
+      "candidates": [
+        {
+          "pwinBp": 6500,
+          "rawLogitMilli": 1200,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6020,
+          "rawLogitMilli": 900,
+          "tiltMilli": 2500,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 5950,
+          "rawLogitMilli": 800,
+          "tiltMilli": 90000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 1,
+        "optimalIndex": 0,
+        "bestBp": 6500,
+        "chosenBp": 6020,
+        "regretBp": 480,
+        "budgetBp": 500,
+        "admissibleCount": 2,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "full_gremlin_calm_1500bp_vs_tail_spike_3000bp",
+      "description": "Full Gremlin Calm clamps 2000 bp play (> 1500 bp)",
+      "personalityChaos": 3,
+      "impulseTier": 0,
+      "candidates": [
+        {
+          "pwinBp": 7500,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6200,
+          "rawLogitMilli": 800,
+          "tiltMilli": 1000,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 5500,
+          "rawLogitMilli": 700,
+          "tiltMilli": 50000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 1,
+        "optimalIndex": 0,
+        "bestBp": 7500,
+        "chosenBp": 6200,
+        "regretBp": 1300,
+        "budgetBp": 1500,
+        "admissibleCount": 2,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "full_gremlin_tail_spike_allows_2500bp",
+      "description": "Full Gremlin TailSpike (3000 bp) allows 2500 bp reckless play when sensible",
+      "personalityChaos": 3,
+      "impulseTier": 2,
+      "candidates": [
+        {
+          "pwinBp": 7500,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6200,
+          "rawLogitMilli": 800,
+          "tiltMilli": 1000,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 5000,
+          "rawLogitMilli": 700,
+          "tiltMilli": 50000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 2,
+        "optimalIndex": 0,
+        "bestBp": 7500,
+        "chosenBp": 5000,
+        "regretBp": 2500,
+        "budgetBp": 3000,
+        "admissibleCount": 3,
+        "wasClamped": false
+      }
+    },
+    {
+      "id": "nonsensical_rejected_even_in_full_gremlin_tail_spike",
+      "description": "Flagged nonsensical zero-effect action is rejected even with 10 bp regret in Full Gremlin TailSpike",
+      "personalityChaos": 3,
+      "impulseTier": 2,
+      "candidates": [
+        {
+          "pwinBp": 7000,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6990,
+          "rawLogitMilli": 950,
+          "tiltMilli": 99000,
+          "nonsensical": true
+        },
+        {
+          "pwinBp": 6800,
+          "rawLogitMilli": 800,
+          "tiltMilli": 1200,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 2,
+        "optimalIndex": 0,
+        "bestBp": 7000,
+        "chosenBp": 6800,
+        "regretBp": 200,
+        "budgetBp": 3000,
+        "admissibleCount": 2,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "tie_pwin_broken_by_higher_raw_logit",
+      "description": "Equal pwinBp breaks optimal tie by higher rawLogit",
+      "personalityChaos": 0,
+      "impulseTier": 0,
+      "candidates": [
+        {
+          "pwinBp": 6000,
+          "rawLogitMilli": 500,
+          "tiltMilli": 10000,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 6000,
+          "rawLogitMilli": 1200,
+          "tiltMilli": 0,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 1,
+        "optimalIndex": 1,
+        "bestBp": 6000,
+        "chosenBp": 6000,
+        "regretBp": 0,
+        "budgetBp": 0,
+        "admissibleCount": 1,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "single_action_always_chosen",
+      "description": "Single legal action is always chosen with 0 regret",
+      "personalityChaos": 1,
+      "impulseTier": 0,
+      "candidates": [
+        {
+          "pwinBp": 4200,
+          "rawLogitMilli": 300,
+          "tiltMilli": -500,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 0,
+        "optimalIndex": 0,
+        "bestBp": 4200,
+        "chosenBp": 4200,
+        "regretBp": 0,
+        "budgetBp": 150,
+        "admissibleCount": 1,
+        "wasClamped": false
+      }
+    },
+    {
+      "id": "out_of_range_negative_chaos_clamps_to_zero",
+      "description": "Negative personalityChaos normalizes to ChaosOff (0 bp)",
+      "personalityChaos": -5,
+      "impulseTier": 2,
+      "candidates": [
+        {
+          "pwinBp": 8000,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 7950,
+          "rawLogitMilli": 900,
+          "tiltMilli": 20000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 0,
+        "optimalIndex": 0,
+        "bestBp": 8000,
+        "chosenBp": 8000,
+        "regretBp": 0,
+        "budgetBp": 0,
+        "admissibleCount": 1,
+        "wasClamped": true
+      }
+    },
+    {
+      "id": "out_of_range_high_chaos_clamps_to_full_gremlin",
+      "description": "personalityChaos > 3 normalizes to ChaosFullGremlin (3)",
+      "personalityChaos": 99,
+      "impulseTier": 0,
+      "candidates": [
+        {
+          "pwinBp": 7000,
+          "rawLogitMilli": 1000,
+          "tiltMilli": 0,
+          "nonsensical": false
+        },
+        {
+          "pwinBp": 5600,
+          "rawLogitMilli": 800,
+          "tiltMilli": 5000,
+          "nonsensical": false
+        }
+      ],
+      "expected": {
+        "chosenIndex": 1,
+        "optimalIndex": 0,
+        "bestBp": 7000,
+        "chosenBp": 5600,
+        "regretBp": 1400,
+        "budgetBp": 1500,
+        "admissibleCount": 2,
+        "wasClamped": false
+      }
+    }
+  ]
+}

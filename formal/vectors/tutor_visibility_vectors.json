@@ -1,0 +1,379 @@
+{
+  "spec": "BotTheSpireSpec.TutorVisibility",
+  "theorems": ["toggle_off_never_strands_solo_user", "solo_bar_always_visible_in_run", "pure_vanilla_tutor_stays_disabled", "out_of_run_or_coop_hides_solo_bar", "main_menu_reset_restores_global_truth"],
+  "vectors": [
+    {
+      "id": "pure_vanilla_shows_bar_tutor_off",
+      "description": "Pure vanilla 1P run with global OFF keeps slim Solo Command Center bar visible with Tutor OFF",
+      "actions": [
+        {
+          "op": "OnRunStarted",
+          "runSeed": "VANILLA1",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": null,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": false,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "dojo_launch_shows_pill_on",
+      "description": "Spire Dojo launch activates Tutor and shows ON pill even with global OFF",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": true,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": "DOJO42",
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": true,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: ON"
+      }
+    },
+    {
+      "id": "dojo_toggle_off_never_strands_solo_user",
+      "description": "Toggling Tutor OFF mid-Dojo run keeps Solo Tutor pill visible in OFF state",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        },
+        {
+          "op": "SetRunOverride",
+          "value": false
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": false,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": "DOJO42",
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "dojo_toggle_off_then_back_on",
+      "description": "Toggling Tutor OFF then back ON restores active Tutor and ON pill",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        },
+        {
+          "op": "SetRunOverride",
+          "value": false
+        },
+        {
+          "op": "SetRunOverride",
+          "value": true
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": true,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": "DOJO42",
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": true,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: ON"
+      }
+    },
+    {
+      "id": "vanilla_global_on_latched_then_toggled_off",
+      "description": "Vanilla 1P with global ON + latched active keeps pill visible after mid-run toggle OFF",
+      "actions": [
+        {
+          "op": "OnRunStarted",
+          "runSeed": "RUN99",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        },
+        {
+          "op": "MarkActiveInRun"
+        },
+        {
+          "op": "SetRunOverride",
+          "value": false
+        }
+      ],
+      "query": {
+        "globalTutor": true,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": false,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "dojo_continue_seed_match_case_insensitive",
+      "description": "Continue of saved Dojo run restores RunTutorOverride=true via trimmed case-insensitive seed match",
+      "actions": [
+        {
+          "op": "OnRunStarted",
+          "runSeed": "  dojo-seed-7 ",
+          "persistedDojoSeed": "DOJO-SEED-7",
+          "isSoloRun": true
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": true,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": "dojo-seed-7",
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": true,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: ON"
+      }
+    },
+    {
+      "id": "coop_same_seed_does_not_auto_restore_dojo",
+      "description": "Co-op run does not auto-restore Dojo override and hides Solo pill when statusPillVisible=true",
+      "actions": [
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO-SEED-7",
+          "persistedDojoSeed": "DOJO-SEED-7",
+          "isSoloRun": false
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": true
+      },
+      "expected": {
+        "runTutorOverride": null,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": false,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": false,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "main_menu_reset_clears_dojo_latch_and_override",
+      "description": "Returning to Main Menu clears sticky latch, override, and active seed",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        },
+        {
+          "op": "OnReturnedToMainMenu"
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": false,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": null,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": false,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": false,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "main_menu_reset_then_normal_run_inherits_global_false",
+      "description": "After Dojo -> Main Menu -> Normal run, global=false is restored and solo bar stays visible with Tutor OFF",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        },
+        {
+          "op": "OnReturnedToMainMenu"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "NORMAL1",
+          "persistedDojoSeed": "DOJO42",
+          "isSoloRun": true
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": null,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": false,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "main_menu_backout_clears_pending_dojo",
+      "description": "Backing out of Character Select to Main Menu clears pending Dojo flag",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnReturnedToMainMenu"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "NORMAL2",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": null,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": false,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "global_setting_changed_clears_shadow_keeps_latch",
+      "description": "Editing global setting mid-run clears shadow override so new global takes effect immediately",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        },
+        {
+          "op": "OnGlobalSettingChanged"
+        }
+      ],
+      "query": {
+        "globalTutor": false,
+        "inRun": true,
+        "statusPillVisible": false
+      },
+      "expected": {
+        "runTutorOverride": null,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": null,
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": false,
+        "shouldShowSoloTutorPill": true,
+        "toggleLabel": "🎓 Tutor: OFF"
+      }
+    },
+    {
+      "id": "coop_status_pill_hides_solo_pill_even_when_active",
+      "description": "When Co-op statusPillVisible is true, Solo Tutor pill is always hidden",
+      "actions": [
+        {
+          "op": "StagePendingDojo"
+        },
+        {
+          "op": "OnRunStarted",
+          "runSeed": "DOJO42",
+          "persistedDojoSeed": null,
+          "isSoloRun": true
+        }
+      ],
+      "query": {
+        "globalTutor": true,
+        "inRun": true,
+        "statusPillVisible": true
+      },
+      "expected": {
+        "runTutorOverride": true,
+        "pendingDojoTutor": false,
+        "activeDojoSeed": "DOJO42",
+        "wasTutorActiveInCurrentRun": true,
+        "isEffectivelyEnabled": true,
+        "shouldShowSoloTutorPill": false,
+        "toggleLabel": "🎓 Tutor: ON"
+      }
+    }
+  ]
+}

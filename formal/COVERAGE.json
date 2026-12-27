@@ -1,0 +1,45 @@
+{
+  "description": "Formalization coverage registry: maps each Pure-C# state machine under mod/BotTheSpire/src/ to the zero-sorry Lean 4 module in formal/lean/BotTheSpireSpec/ that specifies it and the conformance vectors that differentially test it. Every mod/BotTheSpire/src/**/*{Policy,Gate,ScopeState}.cs file MUST appear here or in formal/EXEMPT.json (enforced by tests/test_lean_conformance.py).",
+  "proven": {
+    "mod/BotTheSpire/src/Driver/ManualHoldPolicy.cs": {
+      "module": "formal/lean/BotTheSpireSpec/ManualHold.lean",
+      "vectors": "formal/vectors/manual_hold_vectors.json"
+    },
+    "mod/BotTheSpire/src/Tutor/TutorScopeState.cs": {
+      "module": "formal/lean/BotTheSpireSpec/TutorVisibility.lean",
+      "vectors": "formal/vectors/tutor_visibility_vectors.json"
+    },
+    "mod/BotTheSpire/src/Driver/RestSiteAfkDecisionGate.cs": {
+      "module": "formal/lean/BotTheSpireSpec/RestSiteAfk.lean",
+      "vectors": "formal/vectors/rest_site_afk_vectors.json"
+    },
+    "mod/BotTheSpire/src/Tutor/DojoSavePolicy.cs": {
+      "module": "formal/lean/BotTheSpireSpec/DojoSave.lean",
+      "vectors": "formal/vectors/dojo_save_vectors.json"
+    },
+    "mod/BotTheSpire/src/Driver/Agency/NegotiationGate.cs": {
+      "module": "formal/lean/BotTheSpireSpec/Negotiation.lean",
+      "vectors": "formal/vectors/negotiation_vectors.json"
+    },
+    "mod/BotTheSpire/src/FilmRoom/FilmRoomModels.cs": {
+      "module": "formal/lean/BotTheSpireSpec/FilmRoomBuffer.lean",
+      "vectors": "formal/vectors/film_room_buffer_vectors.json"
+    },
+    "mod/BotTheSpire/src/Tutor/TutorGolfGrader.Pure.cs": {
+      "module": "formal/lean/BotTheSpireSpec/GolfGrader.lean",
+      "vectors": "formal/vectors/golf_grader_vectors.json"
+    },
+    "mod/BotTheSpire/src/Ui/MoveBadgeVisibility.cs": {
+      "module": "formal/lean/BotTheSpireSpec/MoveBadges.lean",
+      "vectors": "formal/vectors/move_badges_vectors.json"
+    },
+    "mod/BotTheSpire/src/Brain/Dynamics/SafeRegretProjector.cs": {
+      "module": "formal/lean/BotTheSpireSpec/SafeRegret.lean",
+      "vectors": "formal/vectors/safe_regret_vectors.json"
+    },
+    "mod/BotTheSpire/src/Tutor/TutorSemanticsPolicy.cs": {
+      "module": "formal/lean/BotTheSpireSpec/TutorSemantics.lean",
+      "vectors": "formal/vectors/tutor_semantics_vectors.json"
+    }
+  }
+}

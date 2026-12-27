@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- BotTheSpire: Standalone "Single-Player Multiplayer" mod for Slay the Spire 2.
+       Spawns 1-3 local virtual-peer AI teammates inside the real 3D client using
+       STS2's native multiplayer Host protocol (zero Steam lobby / zero sockets).
+       Pass -p:WorkshopBuild=true for a 100% pure managed C# build (zero Process.Start,
+       zero System.Net.Sockets, zero DllImport, zero unsafe blocks) for Steam Workshop. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BotTheSpire</AssemblyName>
+    <RootNamespace>BotTheSpire</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks Condition="'$(WorkshopBuild)' != 'true'">true</AllowUnsafeBlocks>
+    <AllowUnsafeBlocks Condition="'$(WorkshopBuild)' == 'true'">false</AllowUnsafeBlocks>
+    <DefineConstants Condition="'$(Sts2Define)' != ''">$(DefineConstants);$(Sts2Define)</DefineConstants>
+    <DefineConstants Condition="'$(WorkshopBuild)' == 'true'">$(DefineConstants);WORKSHOP_BUILD</DefineConstants>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <NoWarn>$(NoWarn);CS8632;CS0618;CS0436;CS1998;MSB3277;MSB3243</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Sts2RefsDir Condition="'$(Sts2RefsDir)' == ''">refs</Sts2RefsDir>
+    <SpireHostObsSrc Condition="'$(SpireHostObsSrc)' == ''">../SpireAdvisor/mod/HostSrc</SpireHostObsSrc>
+    <PureCsSrcDir Condition="'$(PureCsSrcDir)' == ''">../BotTheSpire.PureCs</PureCsSrcDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SpireHostObsSrc)/**/*.cs" />
+    <Compile Include="$(PureCsSrcDir)/PureCsEngine.cs" />
+    <Compile Include="$(PureCsSrcDir)/ModelRoutingSelector.Pure.cs" />
+    <Compile Include="$(PureCsSrcDir)/SketchClassifier.cs" />
+    <Compile Include="$(PureCsSrcDir)/SpireGptRunner.cs" />
+    <Compile Include="$(PureCsSrcDir)/Runtime/*.cs" />
+    <Compile Include="$(PureCsSrcDir)/Tokenizer/*.cs" />
+    <Compile Include="$(PureCsSrcDir)/Telemetry/*.cs" />
+    <Compile Include="src/**/*.cs" />
+    <Compile Remove="$(SpireHostObsSrc)/SpireHost.Core/Engine/HostProfile.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <Compile Remove="$(SpireHostObsSrc)/SpireHost.Obs/Vocab/VocabExport.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <Compile Remove="$(SpireHostObsSrc)/SpireHost.Obs/Vocab/SlotNameScan.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <Compile Remove="src/Ui/DebugScreenshotOverlay.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <Compile Remove="src/Ui/DebugScreenshotAnnotator.Pure.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <Compile Remove="src/Voice/HttpLlmVoice.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <Compile Remove="src/DevApi/**/*.cs" Condition="'$(WorkshopBuild)' == 'true'" />
+    <EmbeddedResource Include="$(PureCsSrcDir)/Resources/sketch_cnn_v2.btsk" LogicalName="BotTheSpire.PureCs.sketch_cnn_v2.btsk" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="sts2"><HintPath>$(Sts2RefsDir)/sts2.publicized.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GodotSharp"><HintPath>$(Sts2RefsDir)/GodotSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Sts2RefsDir)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

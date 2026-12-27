@@ -1,0 +1,12 @@
+import BotTheSpireSpec.ManualHold
+import BotTheSpireSpec.TutorVisibility
+import BotTheSpireSpec.RestSiteAfk
+import BotTheSpireSpec.DecisionCoverage
+import BotTheSpireSpec.SafeRegret
+import BotTheSpireSpec.BoardCrdt
+import BotTheSpireSpec.DojoSave
+import BotTheSpireSpec.Negotiation
+import BotTheSpireSpec.FilmRoomBuffer
+import BotTheSpireSpec.GolfGrader
+import BotTheSpireSpec.MoveBadges
+import BotTheSpireSpec.TutorSemantics

@@ -1,0 +1,37 @@
+name: "✨ Feature Request"
+description: "Suggest an improvement, bot behavior, Live Tutor/Dojo feature, or UI polish"
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Area / Mode
+      description: Which part of BotTheSpire does this relate to?
+      options:
+        - "Solo"
+        - "Dojo"
+        - "Co-op"
+        - "Dread"
+        - "Live Tutor / Map Pathing"
+        - "UI / Observatory"
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to see?
+      description: Describe the feature or improvement clearly.
+      placeholder: "Describe the feature, shortcut, or UX improvement..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would this help?
+      description: Optional context on how it improves gameplay, coaching, or co-op feel.
+      placeholder: "Helps when..."
+    validations:
+      required: false

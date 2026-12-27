@@ -1,0 +1,641 @@
+{
+  "spec": "BotTheSpireSpec.RestSiteAfk",
+  "theorems": ["already_acted_never_deadlocks", "dead_ai_never_blocks_proceed", "zero_enabled_options_escapes_to_proceed", "resolve_option_never_skips_when_enabled_exists"],
+  "evaluateVectors": [
+    {
+      "id": "fresh_campfire_chooses_option",
+      "description": "Untouched campfire with 2 enabled options dispatches ChooseOption without pre-marking acted",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "ChooseOption",
+        "shouldMarkLocalActed": false,
+        "reason": "choose_campfire_option"
+      }
+    },
+    {
+      "id": "already_acted_proceed_enabled_clicks_immediately",
+      "description": "Human already acted (0 opts) + ProceedButtonEnabled -> ClickProceed + mark acted on same tick",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 0,
+        "enabledOptionCount": 0,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": true,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "ClickProceed",
+        "shouldMarkLocalActed": true,
+        "reason": "already_acted_click_proceed"
+      }
+    },
+    {
+      "id": "already_acted_in_sync_waits_for_bots_marks_acted",
+      "description": "Human already acted in sync (0 opts) while AI bots still acting -> MarkActedAndWait (never Wait)",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 0,
+        "enabledOptionCount": 0,
+        "hasChosenOptionInSync": true,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": false,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "MarkActedAndWait",
+        "shouldMarkLocalActed": true,
+        "reason": "waiting_for_alive_ai_bots"
+      }
+    },
+    {
+      "id": "already_acted_map_open_marks_acted",
+      "description": "Human already acted and opened map before toggling BRB -> MarkActedAndWait immediately",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 0,
+        "enabledOptionCount": 0,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": true,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "MarkActedAndWait",
+        "shouldMarkLocalActed": true,
+        "reason": "human_already_opened_map"
+      }
+    },
+    {
+      "id": "zero_enabled_options_escapes_to_force_proceed",
+      "description": "Coffee Dripper + maxed deck (2 total, 0 enabled, proceed disabled) -> ForceEnableAndClickProceed",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 0,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "ForceEnableAndClickProceed",
+        "shouldMarkLocalActed": true,
+        "reason": "force_enable_proceed"
+      }
+    },
+    {
+      "id": "zero_enabled_options_proceed_enabled_clicks_proceed",
+      "description": "All options disabled + ProceedButton already enabled -> ClickProceed",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 0,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": true,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "ClickProceed",
+        "shouldMarkLocalActed": true,
+        "reason": "already_acted_click_proceed"
+      }
+    },
+    {
+      "id": "dead_local_player_escapes_to_force_proceed",
+      "description": "Dead local player escapes cleanly to ForceEnableAndClickProceed",
+      "snapshot": {
+        "localAlive": false,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "ForceEnableAndClickProceed",
+        "shouldMarkLocalActed": true,
+        "reason": "force_enable_proceed"
+      }
+    },
+    {
+      "id": "rest_in_flight_waits",
+      "description": "In-flight rest option selection waits cleanly",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": true,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "rest_in_flight"
+      }
+    },
+    {
+      "id": "open_modal_blocks_dispatch",
+      "description": "Open FTUE/modal blocks campfire option dispatch",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": true,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "blocked_by_ui_or_choice"
+      }
+    },
+    {
+      "id": "blocking_overlay_blocks_proceed",
+      "description": "Blocking Smith upgrade overlay prevents premature Proceed",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": true,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": true,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": true,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "blocked_by_ui_or_choice"
+      }
+    },
+    {
+      "id": "frame0_zero_options_waits_for_init",
+      "description": "Frame-0 with 0 options and no completion signals waits for room init",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 0,
+        "enabledOptionCount": 0,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "waiting_for_room_or_options"
+      }
+    },
+    {
+      "id": "choices_hidden_ftue_waits",
+      "description": "Choices briefly hidden before FTUE pops waits cleanly",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": false,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "waiting_for_choices_visible"
+      }
+    },
+    {
+      "id": "dispatch_failure_escape_valve_forces_proceed",
+      "description": "5 consecutive dispatch failures trigger escape valve to ForceEnableAndClickProceed",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 5,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "ForceEnableAndClickProceed",
+        "shouldMarkLocalActed": true,
+        "reason": "force_enable_proceed"
+      }
+    },
+    {
+      "id": "retry_backoff_waits",
+      "description": "Active retry backoff below escape threshold waits",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": false,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": true,
+        "consecutiveDispatchFailures": 2,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "retry_backoff"
+      }
+    },
+    {
+      "id": "marked_acted_grace_elapsed_forces_proceed",
+      "description": "Already marked acted + ProceedEnableGraceElapsed -> ForceEnableAndClickProceed",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": true,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": false,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": true,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": true
+      },
+      "expected": {
+        "action": "ForceEnableAndClickProceed",
+        "shouldMarkLocalActed": false,
+        "reason": "force_enable_proceed"
+      }
+    },
+    {
+      "id": "marked_acted_proceed_cooldown_waits",
+      "description": "Already marked acted + CanAttemptProceed=false waits on cooldown",
+      "snapshot": {
+        "localAlive": true,
+        "localAlreadyMarkedActed": true,
+        "localRestInFlight": false,
+        "roomUiReady": true,
+        "choicesVisible": true,
+        "totalOptionCount": 2,
+        "enabledOptionCount": 2,
+        "hasChosenOptionInSync": false,
+        "proceedButtonEnabled": true,
+        "allAliveAiBotsActed": true,
+        "hasPendingMendTarget": false,
+        "isTargetSelectionOpen": false,
+        "hasBlockingOverlay": false,
+        "hasOpenModal": false,
+        "isMapOpen": false,
+        "hasPendingRemoteChoices": false,
+        "hasCardSelectInFlight": false,
+        "canAttemptProceed": false,
+        "isRetryBackoffActive": false,
+        "consecutiveDispatchFailures": 0,
+        "proceedEnableGraceElapsed": false
+      },
+      "expected": {
+        "action": "Wait",
+        "shouldMarkLocalActed": false,
+        "reason": "proceed_cooldown"
+      }
+    }
+  ],
+  "aiBotsActedVectors": [
+    {
+      "id": "empty_ai_seats",
+      "seats": [],
+      "expectedAllAliveActed": true
+    },
+    {
+      "id": "all_alive_acted",
+      "seats": [
+        {
+          "seatId": 1,
+          "aliveAndConnected": true,
+          "acted": true
+        },
+        {
+          "seatId": 2,
+          "aliveAndConnected": true,
+          "acted": true
+        },
+        {
+          "seatId": 3,
+          "aliveAndConnected": true,
+          "acted": true
+        }
+      ],
+      "expectedAllAliveActed": true
+    },
+    {
+      "id": "dead_unacted_bot_never_blocks",
+      "seats": [
+        {
+          "seatId": 1,
+          "aliveAndConnected": true,
+          "acted": true
+        },
+        {
+          "seatId": 2,
+          "aliveAndConnected": false,
+          "acted": false
+        },
+        {
+          "seatId": 3,
+          "aliveAndConnected": true,
+          "acted": true
+        }
+      ],
+      "expectedAllAliveActed": true
+    },
+    {
+      "id": "all_dead_unacted_bots_never_block",
+      "seats": [
+        {
+          "seatId": 1,
+          "aliveAndConnected": false,
+          "acted": false
+        },
+        {
+          "seatId": 2,
+          "aliveAndConnected": false,
+          "acted": false
+        }
+      ],
+      "expectedAllAliveActed": true
+    },
+    {
+      "id": "one_alive_unacted_bot_still_blocks",
+      "seats": [
+        {
+          "seatId": 1,
+          "aliveAndConnected": true,
+          "acted": true
+        },
+        {
+          "seatId": 2,
+          "aliveAndConnected": false,
+          "acted": false
+        },
+        {
+          "seatId": 3,
+          "aliveAndConnected": true,
+          "acted": false
+        }
+      ],
+      "expectedAllAliveActed": false
+    }
+  ],
+  "resolveOptionVectors": [
+    {
+      "id": "proposed_enabled_selected",
+      "proposedIndex": 1,
+      "optionEnabledFlags": [true, true],
+      "fallbackIndex": 0,
+      "expectedIndex": 1
+    },
+    {
+      "id": "proposed_disabled_uses_fallback",
+      "proposedIndex": 0,
+      "optionEnabledFlags": [false, true, true],
+      "fallbackIndex": 2,
+      "expectedIndex": 2
+    },
+    {
+      "id": "proposed_skip_falls_back_to_first_enabled",
+      "proposedIndex": -1,
+      "optionEnabledFlags": [false, true, false],
+      "fallbackIndex": -1,
+      "expectedIndex": 1
+    },
+    {
+      "id": "all_disabled_returns_minus_one",
+      "proposedIndex": 0,
+      "optionEnabledFlags": [false, false],
+      "fallbackIndex": 1,
+      "expectedIndex": -1
+    },
+    {
+      "id": "empty_options_returns_minus_one",
+      "proposedIndex": 0,
+      "optionEnabledFlags": [],
+      "fallbackIndex": -1,
+      "expectedIndex": -1
+    }
+  ]
+}

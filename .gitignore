@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+mod/BotTheSpire/dist/
+formal/lean/.lake/
+.local/
+.DS_Store

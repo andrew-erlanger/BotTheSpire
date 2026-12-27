@@ -1,0 +1,133 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Deterministic>true</Deterministic>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS1574;CS8632</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BotTheSpire.PureCs\BotTheSpire.PureCs.csproj" />
+  </ItemGroup>
+
+  <!-- Link pure-C# source files directly from mod/BotTheSpire/src (zero Godot/MegaCrit runtime dependencies) -->
+  <ItemGroup>
+    <Compile Include="..\BotTheSpire\src\Brain\BotSoul.cs" Link="LinkedMod\Brain\BotSoul.cs" />
+    <Compile Include="..\BotTheSpire\src\Brain\TcpConnectHelper.Pure.cs" Link="LinkedMod\Brain\TcpConnectHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\Agency\ActionEpisodeBuffer.cs" Link="LinkedMod\Driver\Agency\ActionEpisodeBuffer.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\Agency\NegotiationGate.cs" Link="LinkedMod\Driver\Agency\NegotiationGate.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\Agency\TelegraphPolicy.cs" Link="LinkedMod\Driver\Agency\TelegraphPolicy.cs" />
+    <Compile Include="..\BotTheSpire\src\Brain\Dynamics\PinkNoiseBank.cs" Link="LinkedMod\Brain\Dynamics\PinkNoiseBank.cs" />
+    <Compile Include="..\BotTheSpire\src\Brain\Dynamics\ParetoImpulse.cs" Link="LinkedMod\Brain\Dynamics\ParetoImpulse.cs" />
+    <Compile Include="..\BotTheSpire\src\Brain\Dynamics\SocialHawkesProcess.cs" Link="LinkedMod\Brain\Dynamics\SocialHawkesProcess.cs" />
+    <Compile Include="..\BotTheSpire\src\Brain\Dynamics\SafeRegretProjector.cs" Link="LinkedMod\Brain\Dynamics\SafeRegretProjector.cs" />
+    <Compile Include="..\BotTheSpire\src\Brain\Dynamics\BotHumanDynamics.cs" Link="LinkedMod\Brain\Dynamics\BotHumanDynamics.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\BotPersonalityDisplay.Pure.cs" Link="LinkedMod\Driver\BotPersonalityDisplay.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\SeatPersonalityResolver.Pure.cs" Link="LinkedMod\Driver\SeatPersonalityResolver.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\BotRelationshipTracker.cs" Link="LinkedMod\Driver\BotRelationshipTracker.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\ManualHoldPolicy.cs" Link="LinkedMod\Driver\ManualHoldPolicy.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\NonSharedEventPageTracker.Pure.cs" Link="LinkedMod\Driver\NonSharedEventPageTracker.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\MapChoreographyPlanner.Pure.cs" Link="LinkedMod\Driver\MapChoreographyPlanner.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\MapSuggestionStateTracker.Pure.cs" Link="LinkedMod\Driver\MapSuggestionStateTracker.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\RestSiteAfkDecisionGate.cs" Link="LinkedMod\Driver\RestSiteAfkDecisionGate.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\QuickDrawLibrary.cs" Link="LinkedMod\Driver\QuickDrawLibrary.cs" />
+    <Compile Include="..\BotTheSpire\src\Driver\SusDoodleDetector.Pure.cs" Link="LinkedMod\Driver\SusDoodleDetector.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\FilmRoom\FilmRoomModels.cs" Link="LinkedMod\FilmRoom\FilmRoomModels.cs" />
+    <Compile Include="..\BotTheSpire\src\FilmRoom\FilmRoomBridge.Pure.cs" Link="LinkedMod\FilmRoom\FilmRoomBridge.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\BotNameGenerator.cs" Link="LinkedMod\Net\BotNameGenerator.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\BotNameSyncHelper.Pure.cs" Link="LinkedMod\Net\BotNameSyncHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\ChoiceCommitHelper.Pure.cs" Link="LinkedMod\Net\ChoiceCommitHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\SelectionCaptureTracker.Pure.cs" Link="LinkedMod\Net\SelectionCaptureTracker.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\SavedRunResumeState.Pure.cs" Link="LinkedMod\Net\SavedRunResumeState.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\DreadModeLobbyHelper.Pure.cs" Link="LinkedMod\Net\DreadModeLobbyHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\LocalAfkChoiceSyncHelper.Pure.cs" Link="LinkedMod\Net\LocalAfkChoiceSyncHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Net\SoloBotsAbandonHelper.Pure.cs" Link="LinkedMod\Net\SoloBotsAbandonHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Protocol\SpireNetDecisionProtocol.cs" Link="LinkedMod\Protocol\SpireNetDecisionProtocol.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BotSreTelemetry.cs" Link="LinkedMod\Telemetry\BotSreTelemetry.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BanterFlightRecorder.cs" Link="LinkedMod\Telemetry\BanterFlightRecorder.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BugReportFlightRecorder.Pure.cs" Link="LinkedMod\Telemetry\BugReportFlightRecorder.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BugReportBundleBuilder.Pure.cs" Link="LinkedMod\Telemetry\BugReportBundleBuilder.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BugReportExporter.Pure.cs" Link="LinkedMod\Telemetry\BugReportExporter.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BugReportUploadHelper.Pure.cs" Link="LinkedMod\Telemetry\BugReportUploadHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BugReportHistoryHelper.Pure.cs" Link="LinkedMod\Telemetry\BugReportHistoryHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\BugReportUxFormatter.Pure.cs" Link="LinkedMod\Telemetry\BugReportUxFormatter.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\CrashRecoveryHelper.Pure.cs" Link="LinkedMod\Telemetry\CrashRecoveryHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\ShinigamiTelemetryHub.cs" Link="LinkedMod\Telemetry\ShinigamiTelemetryHub.cs" />
+    <Compile Include="..\BotTheSpire\src\Telemetry\ShinigamiFrameMailbox.cs" Link="LinkedMod\Telemetry\ShinigamiFrameMailbox.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\DojoSavePolicy.cs" Link="LinkedMod\Tutor\DojoSavePolicy.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\ITutorExplainer.cs" Link="LinkedMod\Tutor\ITutorExplainer.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorDecisionCoverage.cs" Link="LinkedMod\Tutor\TutorDecisionCoverage.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorScopeState.cs" Link="LinkedMod\Tutor\TutorScopeState.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorSemanticsPolicy.cs" Link="LinkedMod\Tutor\TutorSemanticsPolicy.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorGolfGrader.Pure.cs" Link="LinkedMod\Tutor\TutorGolfGrader.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\GolfMulliganFlowHelper.Pure.cs" Link="LinkedMod\Tutor\GolfMulliganFlowHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\RestSiteTutorAggregationHelper.Pure.cs" Link="LinkedMod\Tutor\RestSiteTutorAggregationHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\GolfNoOpEndTurnHelper.Pure.cs" Link="LinkedMod\Tutor\GolfNoOpEndTurnHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\RewardTutorHelper.Pure.cs" Link="LinkedMod\Tutor\RewardTutorHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorSingleTruthHelper.Pure.cs" Link="LinkedMod\Tutor\TutorSingleTruthHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorScreenRefreshHelper.Pure.cs" Link="LinkedMod\Tutor\TutorScreenRefreshHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TacticalSanityOverrides.Pure.cs" Link="LinkedMod\Tutor\TacticalSanityOverrides.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\ShopTutorSyncHelper.Pure.cs" Link="LinkedMod\Tutor\ShopTutorSyncHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorOverlayOcclusionHelper.Pure.cs" Link="LinkedMod\Tutor\TutorOverlayOcclusionHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorSurfacePreferences.Pure.cs" Link="LinkedMod\Tutor\TutorSurfacePreferences.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\TutorMapPathPlanner.Pure.cs" Link="LinkedMod\Tutor\TutorMapPathPlanner.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Tutor\LocalTacticalExplainer.Pure.cs" Link="LinkedMod\Tutor\LocalTacticalExplainer.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\AiCommsInputGate.cs" Link="LinkedMod\Ui\AiCommsInputGate.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\AiCommsReplyFallback.cs" Link="LinkedMod\Ui\AiCommsReplyFallback.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\BotInsanityDisplay.cs" Link="LinkedMod\Ui\BotInsanityDisplay.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\DojoExplainerModelFooterHelper.Pure.cs" Link="LinkedMod\Ui\DojoExplainerModelFooterHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\FumbleCardData.cs" Link="LinkedMod\Ui\FumbleCardData.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\LobbyEntryPolicy.cs" Link="LinkedMod\Ui\LobbyEntryPolicy.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\UnifiedMenuFlowHelper.Pure.cs" Link="LinkedMod\Ui\UnifiedMenuFlowHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\MainMenuSingleplayerSlotHelper.Pure.cs" Link="LinkedMod\Ui\MainMenuSingleplayerSlotHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\NativeSettingsTabLayout.Pure.cs" Link="LinkedMod\Ui\NativeSettingsTabLayout.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\MainMenuBadgeLayout.Pure.cs" Link="LinkedMod\Ui\MainMenuBadgeLayout.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\ModVersionFormatter.Pure.cs" Link="LinkedMod\ModVersionFormatter.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\MoveBadgeVisibility.cs" Link="LinkedMod\Ui\MoveBadgeVisibility.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\TutorBarVisibility.cs" Link="LinkedMod\Ui\TutorBarVisibility.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\UiScaleMath.cs" Link="LinkedMod\Ui\UiScaleMath.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\ShinigamiHudLayout.cs" Link="LinkedMod\Ui\ShinigamiHudLayout.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\ShinigamiBracketLayout.Pure.cs" Link="LinkedMod\Ui\ShinigamiBracketLayout.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Voice\ISpireVoice.cs" Link="LinkedMod\Voice\ISpireVoice.cs" />
+    <Compile Include="..\BotTheSpire\src\Voice\FreeChatRouting.Pure.cs" Link="LinkedMod\Voice\FreeChatRouting.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Voice\SpireGptTextSanitizer.cs" Link="LinkedMod\Voice\SpireGptTextSanitizer.cs" />
+    <Compile Include="..\BotTheSpire\src\ConfigMigration.cs" Link="LinkedMod\ConfigMigration.cs" />
+    <Compile Include="..\BotTheSpire\src\Config.SquadPanel.cs" Link="LinkedMod\Config.SquadPanel.cs" />
+    <Compile Include="..\BotTheSpire\src\Config.TutorSurfaces.cs" Link="LinkedMod\Config.TutorSurfaces.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\SquadCrestAutoOpen.cs" Link="LinkedMod\Ui\SquadCrestAutoOpen.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\SquadPanelDeckMath.Pure.cs" Link="LinkedMod\Ui\SquadPanelDeckMath.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\SquadSkillMath.Pure.cs" Link="LinkedMod\Ui\SquadSkillMath.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\SquadLiveMath.Pure.cs" Link="LinkedMod\Ui\SquadLiveMath.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\OctagonButtonMath.Pure.cs" Link="LinkedMod\Ui\OctagonButtonMath.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\SeatColorPalette.Pure.cs" Link="LinkedMod\Ui\SeatColorPalette.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\UiContrastMath.cs" Link="LinkedMod\Ui\UiContrastMath.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\DebugScreenshotAnnotator.Pure.cs" Link="LinkedMod\Ui\DebugScreenshotAnnotator.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\EndGameRecapReopenHelper.Pure.cs" Link="LinkedMod\Ui\EndGameRecapReopenHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\Sts2ModalShellLayout.Pure.cs" Link="LinkedMod\Ui\Sts2ModalShellLayout.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\OverlayHostStackHelper.Pure.cs" Link="LinkedMod\Ui\OverlayHostStackHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\HotkeyPolicy.Pure.cs" Link="LinkedMod\Ui\HotkeyPolicy.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\Ui\InteractiveWinGraphMath.Pure.cs" Link="LinkedMod\Ui\InteractiveWinGraphMath.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevApiModels.Pure.cs" Link="LinkedMod\DevApi\DevApiModels.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevApiRouter.Pure.cs" Link="LinkedMod\DevApi\DevApiRouter.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevApiActionMatch.Pure.cs" Link="LinkedMod\DevApi\DevApiActionMatch.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevApiOpenApi.Pure.cs" Link="LinkedMod\DevApi\DevApiOpenApi.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevScenarioSpec.Pure.cs" Link="LinkedMod\DevApi\DevScenarioSpec.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevStageSpec.Pure.cs" Link="LinkedMod\DevApi\DevStageSpec.Pure.cs" />
+    <Compile Include="..\BotTheSpire\src\DevApi\DevLifecycleAndTelemetryHelper.Pure.cs" Link="LinkedMod\DevApi\DevLifecycleAndTelemetryHelper.Pure.cs" />
+    <Compile Include="..\BotTheSpire.PureCs.Tests\HarmonyAbiAudit.cs" Link="LinkedTools\HarmonyAbiAudit.cs" />
+  </ItemGroup>
+</Project>

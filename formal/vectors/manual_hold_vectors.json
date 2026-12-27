@@ -1,0 +1,411 @@
+{
+  "spec": "BotTheSpireSpec.ManualHold",
+  "theorems": ["wait_never_auto_expires", "only_explicit_exit_releases", "user_manual_hold_never_releases_on_tick"],
+  "tickVectors": [
+    {
+      "id": "wait_active_no_action_zero_timeout",
+      "description": "User manual Wait holds indefinitely when human has not acted",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 5000,
+        "holdUntilMs": 0
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": false,
+        "shouldBlockAllBotCombatActions": true
+      }
+    },
+    {
+      "id": "wait_active_past_stale_timeout",
+      "description": "User manual Wait NEVER auto-expires even if nowMs >> holdUntilMs",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 99999999,
+        "holdUntilMs": 1500
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": false,
+        "shouldBlockAllBotCombatActions": true
+      }
+    },
+    {
+      "id": "wait_active_human_played_cards",
+      "description": "User manual Wait NEVER releases when human plays cards or drinks potions",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": true,
+        "nowMs": 120000,
+        "holdUntilMs": 1000
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": false,
+        "shouldBlockAllBotCombatActions": true
+      }
+    },
+    {
+      "id": "wait_releases_on_human_end_turn",
+      "description": "User manual Wait releases when human ends their turn (prevents deadlock)",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": false,
+        "humanActedSinceHold": false,
+        "nowMs": 5000,
+        "holdUntilMs": 0
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": true,
+        "shouldBlockAllBotCombatActions": false
+      }
+    },
+    {
+      "id": "wait_releases_on_combat_end",
+      "description": "User manual Wait releases when combat ends",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": false,
+        "inCombat": false,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 5000,
+        "holdUntilMs": 0
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": true,
+        "shouldBlockAllBotCombatActions": false
+      }
+    },
+    {
+      "id": "no_hold_requested_allows_bots",
+      "description": "When no hold is requested, bots are never blocked",
+      "input": {
+        "manualHoldRequested": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 5000,
+        "holdUntilMs": 0
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": false,
+        "shouldBlockAllBotCombatActions": false
+      }
+    },
+    {
+      "id": "telegraph_active_before_expiry",
+      "description": "Beat 1 Telegraph holds bots before timeout and before human action",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": true,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1499,
+        "holdUntilMs": 1500
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": false,
+        "shouldBlockAllBotCombatActions": true
+      }
+    },
+    {
+      "id": "telegraph_expires_at_exact_deadline",
+      "description": "Beat 1 Telegraph releases at exact nowMs == holdUntilMs",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": true,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1500,
+        "holdUntilMs": 1500
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": true,
+        "shouldBlockAllBotCombatActions": false
+      }
+    },
+    {
+      "id": "telegraph_expires_after_deadline",
+      "description": "Beat 1 Telegraph releases after holdUntilMs",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": true,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 3200,
+        "holdUntilMs": 1500
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": true,
+        "shouldBlockAllBotCombatActions": false
+      }
+    },
+    {
+      "id": "telegraph_releases_on_human_card_play",
+      "description": "Beat 1 Telegraph releases immediately when human plays a card",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": true,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": true,
+        "nowMs": 200,
+        "holdUntilMs": 1500
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": true,
+        "shouldBlockAllBotCombatActions": false
+      }
+    },
+    {
+      "id": "telegraph_zero_deadline_no_human_action",
+      "description": "Beat 1 Telegraph with holdUntilMs == 0 does not time out until human acts",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": true,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 9999,
+        "holdUntilMs": 0
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": false,
+        "shouldBlockAllBotCombatActions": true
+      }
+    },
+    {
+      "id": "telegraph_releases_on_combat_end",
+      "description": "Beat 1 Telegraph releases immediately when combat ends",
+      "input": {
+        "manualHoldRequested": true,
+        "isTelegraph": true,
+        "inCombat": false,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 100,
+        "holdUntilMs": 1500
+      },
+      "expected": {
+        "shouldReleaseHoldOnTick": true,
+        "shouldBlockAllBotCombatActions": false
+      }
+    }
+  ],
+  "traceVectors": [
+    {
+      "id": "trace_wait_long_ticks_and_card_plays_stays_held",
+      "description": "Wait followed by 1-hour tick and 3 card plays stays held and blocks bots",
+      "initial": {
+        "held": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1000,
+        "holdUntilMs": 0
+      },
+      "events": [
+        {
+          "type": "Wait"
+        },
+        {
+          "type": "Tick",
+          "dt": 5000
+        },
+        {
+          "type": "HumanCardPlay"
+        },
+        {
+          "type": "Tick",
+          "dt": 60000
+        },
+        {
+          "type": "HumanCardPlay"
+        },
+        {
+          "type": "Tick",
+          "dt": 3600000
+        },
+        {
+          "type": "HumanCardPlay"
+        }
+      ],
+      "expected": {
+        "held": true,
+        "botsAllowed": false,
+        "nowMs": 3666000
+      }
+    },
+    {
+      "id": "trace_wait_then_go_releases",
+      "description": "Wait followed by ticks, card play, then explicit Go releases cleanly",
+      "initial": {
+        "held": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1000,
+        "holdUntilMs": 0
+      },
+      "events": [
+        {
+          "type": "Wait"
+        },
+        {
+          "type": "Tick",
+          "dt": 20000
+        },
+        {
+          "type": "HumanCardPlay"
+        },
+        {
+          "type": "Go"
+        }
+      ],
+      "expected": {
+        "held": false,
+        "botsAllowed": true,
+        "nowMs": 21000
+      }
+    },
+    {
+      "id": "trace_wait_then_end_turn_releases",
+      "description": "Wait followed by EndTurn releases cleanly to prevent combat deadlock",
+      "initial": {
+        "held": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1000,
+        "holdUntilMs": 0
+      },
+      "events": [
+        {
+          "type": "Wait"
+        },
+        {
+          "type": "Tick",
+          "dt": 10000
+        },
+        {
+          "type": "EndTurn"
+        }
+      ],
+      "expected": {
+        "held": false,
+        "botsAllowed": true,
+        "nowMs": 11000
+      }
+    },
+    {
+      "id": "trace_wait_then_combat_end_releases",
+      "description": "Wait followed by CombatEnd releases cleanly",
+      "initial": {
+        "held": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1000,
+        "holdUntilMs": 0
+      },
+      "events": [
+        {
+          "type": "Wait"
+        },
+        {
+          "type": "HumanCardPlay"
+        },
+        {
+          "type": "CombatEnd"
+        }
+      ],
+      "expected": {
+        "held": false,
+        "botsAllowed": true,
+        "nowMs": 1000
+      }
+    },
+    {
+      "id": "trace_telegraph_times_out",
+      "description": "Telegraph (1500ms) holds at +1000ms and releases at +500ms more",
+      "initial": {
+        "held": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1000,
+        "holdUntilMs": 0
+      },
+      "events": [
+        {
+          "type": "StartTelegraph",
+          "durationMs": 1500
+        },
+        {
+          "type": "Tick",
+          "dt": 1000
+        },
+        {
+          "type": "Tick",
+          "dt": 500
+        }
+      ],
+      "expected": {
+        "held": false,
+        "botsAllowed": true,
+        "nowMs": 2500
+      }
+    },
+    {
+      "id": "trace_telegraph_human_card_play_releases",
+      "description": "Telegraph (1500ms) releases immediately on HumanCardPlay",
+      "initial": {
+        "held": false,
+        "isTelegraph": false,
+        "inCombat": true,
+        "anyHumanStillActing": true,
+        "humanActedSinceHold": false,
+        "nowMs": 1000,
+        "holdUntilMs": 0
+      },
+      "events": [
+        {
+          "type": "StartTelegraph",
+          "durationMs": 1500
+        },
+        {
+          "type": "Tick",
+          "dt": 250
+        },
+        {
+          "type": "HumanCardPlay"
+        }
+      ],
+      "expected": {
+        "held": false,
+        "botsAllowed": true,
+        "nowMs": 1250
+      }
+    }
+  ]
+}

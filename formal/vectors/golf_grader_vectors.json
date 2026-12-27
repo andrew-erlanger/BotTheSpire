@@ -1,0 +1,437 @@
+{
+  "spec": "BotTheSpireSpec.GolfGrader",
+  "theorems": ["forced_single_choice_always_unrated", "forced_never_penalizes_scorecard", "calibrated_tier_monotone", "grade_monotone_in_delta", "ratio_tier_monotone", "mulligan_iff_golf_blunder", "live_mode_never_mulligans", "gm_top_always_best", "calibrated_negative_delta_uses_estimator"],
+  "gradeVectors": [
+    {
+      "id": "forced_end_turn_unrated",
+      "input": {
+        "legalChoiceCount": 1,
+        "choseGmTop": false,
+        "chosenBp": 0,
+        "bestBp": 9000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 2000
+      },
+      "expected": {
+        "isRated": false,
+        "grade": "Unrated",
+        "deltaPwinCpp": 0,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "forced_zero_choices_unrated",
+      "input": {
+        "legalChoiceCount": 0,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 8000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 900
+      },
+      "expected": {
+        "isRated": false,
+        "grade": "Unrated",
+        "deltaPwinCpp": 0,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "forced_ratio_path_unrated",
+      "input": {
+        "legalChoiceCount": 1,
+        "choseGmTop": false,
+        "chosenBp": 0,
+        "bestBp": 9500,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": false,
+        "grade": "Unrated",
+        "deltaPwinCpp": 0,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "gm_top_flag_is_best",
+      "input": {
+        "legalChoiceCount": 4,
+        "choseGmTop": true,
+        "chosenBp": 1000,
+        "bestBp": 7000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 5000
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Best",
+        "deltaPwinCpp": 0,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "gm_top_by_probability_is_best",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 5000,
+        "bestBp": 5000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 3000
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Best",
+        "deltaPwinCpp": 0,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_zero_delta_best",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Best",
+        "deltaPwinCpp": 0,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_150cpp_best_boundary",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 150
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Best",
+        "deltaPwinCpp": 150,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_151cpp_good",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 151
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Good",
+        "deltaPwinCpp": 151,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_450cpp_good_boundary",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 450
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Good",
+        "deltaPwinCpp": 450,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_451cpp_inaccuracy",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 451
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Inaccuracy",
+        "deltaPwinCpp": 451,
+        "isMistake": true,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_850cpp_inaccuracy_boundary",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 850
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Inaccuracy",
+        "deltaPwinCpp": 850,
+        "isMistake": true,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_851cpp_blunder",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 851
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Blunder",
+        "deltaPwinCpp": 851,
+        "isMistake": true,
+        "mulliganGolfOn": true,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_clamped_to_50pp_blunder",
+      "input": {
+        "legalChoiceCount": 5,
+        "choseGmTop": false,
+        "chosenBp": 200,
+        "bestBp": 7000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": 6000
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Blunder",
+        "deltaPwinCpp": 5000,
+        "isMistake": true,
+        "mulliganGolfOn": true,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "ratio_082_best",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 4900,
+        "bestBp": 6000,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Best",
+        "deltaPwinCpp": null,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "ratio_050_good",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 3000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Good",
+        "deltaPwinCpp": null,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "ratio_025_inaccuracy",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1500,
+        "bestBp": 6000,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Inaccuracy",
+        "deltaPwinCpp": null,
+        "isMistake": true,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "ratio_010_confident_gm_blunder",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 600,
+        "bestBp": 6000,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Blunder",
+        "deltaPwinCpp": null,
+        "isMistake": true,
+        "mulliganGolfOn": true,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "ratio_0075_unconfident_gm_capped_inaccuracy",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 300,
+        "bestBp": 4000,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Inaccuracy",
+        "deltaPwinCpp": null,
+        "isMistake": true,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "ratio_best_prob_zero_is_best",
+      "input": {
+        "legalChoiceCount": 2,
+        "choseGmTop": false,
+        "chosenBp": 0,
+        "bestBp": 0,
+        "hasCalibratedPwin": false,
+        "deltaPwinCpp": 0
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Best",
+        "deltaPwinCpp": null,
+        "isMistake": false,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": null
+      }
+    },
+    {
+      "id": "calibrated_negative_delta_falls_back_to_estimator",
+      "input": {
+        "legalChoiceCount": 3,
+        "choseGmTop": false,
+        "chosenBp": 1000,
+        "bestBp": 6000,
+        "hasCalibratedPwin": true,
+        "deltaPwinCpp": -200
+      },
+      "expected": {
+        "isRated": true,
+        "grade": "Inaccuracy",
+        "deltaPwinCpp": null,
+        "isMistake": true,
+        "mulliganGolfOn": false,
+        "mulliganGolfOff": false,
+        "mulliganLiveOn": false,
+        "estimatorOracleCpp": 753
+      }
+    }
+  ],
+  "scorecardVector": {
+    "recordSequence": ["forced_end_turn_unrated", "calibrated_zero_delta_best", "calibrated_151cpp_good", "calibrated_451cpp_inaccuracy", "calibrated_851cpp_blunder", "forced_zero_choices_unrated", "gm_top_flag_is_best", "calibrated_clamped_to_50pp_blunder"],
+    "expected": {
+      "totalGraded": 6,
+      "bestCount": 2,
+      "goodCount": 1,
+      "inaccuracyCount": 1,
+      "blunderCount": 2,
+      "cumulativeLostCpp": 6453
+    }
+  }
+}

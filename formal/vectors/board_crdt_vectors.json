@@ -1,0 +1,304 @@
+{
+  "spec": "BotTheSpireSpec.BoardCrdt",
+  "theorems": ["tombstone_monotonic", "strictly_newer_reopen_allowed"],
+  "vectors": [
+    {
+      "id": "stale_review_item_blocked_by_tombstone",
+      "description": "Approved (tombstoned) review item NEVER resurrects from stale payload (incoming_ts < tombstone_ts)",
+      "existing": {
+        "items": [
+          {
+            "id": "active-1",
+            "col": "running",
+            "updatedTs": 1797200100
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "approved-card",
+            "atTs": 1797200200
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "approved-card",
+            "col": "review",
+            "updatedTs": 1797200150
+          },
+          {
+            "id": "active-1",
+            "col": "running",
+            "updatedTs": 1797200100
+          }
+        ],
+        "tombstones": []
+      },
+      "expected": {
+        "items": [
+          {
+            "id": "active-1",
+            "col": "running",
+            "updatedTs": 1797200100
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "approved-card",
+            "atTs": 1797200200
+          }
+        ]
+      }
+    },
+    {
+      "id": "equal_timestamp_review_item_still_blocked",
+      "description": "Boundary: incoming_ts == tombstone_ts is NOT strictly newer and MUST stay blocked",
+      "existing": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "boundary-card",
+            "atTs": 1797200300
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "boundary-card",
+            "col": "review",
+            "updatedTs": 1797200300
+          }
+        ],
+        "tombstones": []
+      },
+      "expected": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "boundary-card",
+            "atTs": 1797200300
+          }
+        ]
+      }
+    },
+    {
+      "id": "strictly_newer_reopen_allowed",
+      "description": "Explicit reopen with incoming_ts > tombstone_ts succeeds and clears old tombstone",
+      "existing": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "reopened-card",
+            "atTs": 1797200300
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "reopened-card",
+            "col": "review",
+            "updatedTs": 1797200301
+          }
+        ],
+        "tombstones": []
+      },
+      "expected": {
+        "items": [
+          {
+            "id": "reopened-card",
+            "col": "review",
+            "updatedTs": 1797200301
+          }
+        ],
+        "tombstones": []
+      }
+    },
+    {
+      "id": "absent_item_carries_forward_tombstone",
+      "description": "When tombstoned item is absent from incoming, tombstone is carried forward monotonically",
+      "existing": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "old-win",
+            "atTs": 1797200500
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "new-card",
+            "col": "backlog",
+            "updatedTs": 1797200600
+          }
+        ],
+        "tombstones": []
+      },
+      "expected": {
+        "items": [
+          {
+            "id": "new-card",
+            "col": "backlog",
+            "updatedTs": 1797200600
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "old-win",
+            "atTs": 1797200500
+          }
+        ]
+      }
+    },
+    {
+      "id": "tombstone_merge_keeps_max_timestamp",
+      "description": "Merging tombstones for same ID keeps max(existing_ts, incoming_ts)",
+      "existing": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "dup-tomb",
+            "atTs": 1797200400
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "other-card",
+            "col": "waiting",
+            "updatedTs": 1797200450
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "dup-tomb",
+            "atTs": 1797200420
+          }
+        ]
+      },
+      "expected": {
+        "items": [
+          {
+            "id": "other-card",
+            "col": "waiting",
+            "updatedTs": 1797200450
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "dup-tomb",
+            "atTs": 1797200420
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale_waiting_and_backlog_items_blocked_by_tombstone",
+      "description": "Tombstone monotonicity protects all columns (waiting/backlog/review), not just review",
+      "existing": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "killed-wait",
+            "atTs": 1797200500
+          },
+          {
+            "id": "killed-back",
+            "atTs": 1797200500
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "killed-wait",
+            "col": "waiting",
+            "updatedTs": 1797200400
+          },
+          {
+            "id": "killed-back",
+            "col": "backlog",
+            "updatedTs": 1797200500
+          },
+          {
+            "id": "fresh-card",
+            "col": "review",
+            "updatedTs": 1797200600
+          }
+        ],
+        "tombstones": []
+      },
+      "expected": {
+        "items": [
+          {
+            "id": "fresh-card",
+            "col": "review",
+            "updatedTs": 1797200600
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "killed-wait",
+            "atTs": 1797200500
+          },
+          {
+            "id": "killed-back",
+            "atTs": 1797200500
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed_stale_and_reopened_cards",
+      "description": "One stale card blocked + tombstone preserved while another strictly newer card reopens",
+      "existing": {
+        "items": [],
+        "tombstones": [
+          {
+            "id": "stay-dead",
+            "atTs": 1797200700
+          },
+          {
+            "id": "come-back",
+            "atTs": 1797200700
+          }
+        ]
+      },
+      "incoming": {
+        "items": [
+          {
+            "id": "stay-dead",
+            "col": "review",
+            "updatedTs": 1797200650
+          },
+          {
+            "id": "come-back",
+            "col": "review",
+            "updatedTs": 1797200750
+          }
+        ],
+        "tombstones": []
+      },
+      "expected": {
+        "items": [
+          {
+            "id": "come-back",
+            "col": "review",
+            "updatedTs": 1797200750
+          }
+        ],
+        "tombstones": [
+          {
+            "id": "stay-dead",
+            "atTs": 1797200700
+          }
+        ]
+      }
+    }
+  ]
+}

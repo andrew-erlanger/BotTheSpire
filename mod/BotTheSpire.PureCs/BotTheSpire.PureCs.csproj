@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <Optimize>true</Optimize>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <AssemblyName>BotTheSpire.PureCs</AssemblyName>
+    <RootNamespace>BotTheSpire.PureCs</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/sketch_cnn_v2.btsk" LogicalName="BotTheSpire.PureCs.sketch_cnn_v2.btsk" />
+  </ItemGroup>
+</Project>

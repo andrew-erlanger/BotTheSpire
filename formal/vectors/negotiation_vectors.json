@@ -1,0 +1,1162 @@
+{
+  "spec": "BotTheSpireSpec.Negotiation",
+  "theorems": ["safe_mode_zero_lethal_refusal", "safe_mode_second_insist_never_refuses", "mandatory_directives_always_comply", "pending_clears_iff_not_refused", "escalation_requires_active_same_directive", "resolved_negotiation_resets_escalation", "personality_friction_stays_alive"],
+  "traceVectors": [
+    {
+      "id": "safe_subtle_urgent_refusal_clamped",
+      "description": "Safe Mode (ChaosSubtle) + urgent (0.85) raw refusal from a max-rivalry potion hoarder is clamped to GrumbledComply",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "UsePotions",
+            "forceComply": false,
+            "safeMode": true,
+            "chaosLevel": 1,
+            "urgencyPermille": 850,
+            "agreeableness": -1,
+            "relationshipScore": -5,
+            "quirk": "hoards potions until act 3",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": true,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe_flag_full_gremlin_urgency_700_boundary_clamped",
+      "description": "SafeMode flag ON with FullGremlin at exactly Urgency 0.70 is clamped (never refuses)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": true,
+            "chaosLevel": 3,
+            "urgencyPermille": 700,
+            "agreeableness": -1,
+            "relationshipScore": -3,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": true,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe_flag_urgency_699_step1_may_refuse",
+      "description": "SafeMode ON but Urgency 0.699 (< 0.70) on a first ask keeps personality friction: Refuse allowed",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": true,
+            "chaosLevel": 3,
+            "urgencyPermille": 699,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chaos_off_never_refuses",
+      "description": "ChaosOff (Pure Grandmaster) never mechanically refuses even non-urgent asks",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "GoAggressive",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 0,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": -4,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": true,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "spicy_non_safe_urgent_may_refuse",
+      "description": "Spicy + SafeMode OFF keeps friction alive: urgent raw refusal stays Refuse",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "UsePotions",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 2,
+            "urgencyPermille": 900,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "manual_hold_always_complies",
+      "description": "ManualHold complies immediately even in FullGremlin with a refusing roll",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "ManualHold",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": -5,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Comply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "balanced_stance_always_complies",
+      "description": "BalancedStance complies immediately even in FullGremlin with a refusing roll",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "BalancedStance",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": -5,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Comply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "force_comply_always_complies",
+      "description": "ForceComply (QA / pause controls) always complies",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "FocusTarget",
+            "forceComply": true,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": -5,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Comply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "step2_potion_counter_mend",
+      "description": "FullGremlin refuses UsePotions at Step 1, then complies at Step 2 with a CounterMend debt (low agreeableness)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "UsePotions",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "UsePotions",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 15000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "CounterMend",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": true,
+            "escalationStep": 2,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "step2_grumbled_comply",
+      "description": "FullGremlin refuses SavePotions at Step 1, then GrumbledComply at Step 2",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "SavePotions",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": 4,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "SavePotions",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": 4,
+            "quirk": "",
+            "nowMs": 15000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 2,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "escalation_window_18000ms_inclusive",
+      "description": "Re-asking exactly 18000 ms later is still inside the window (Step 2)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 28000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 2,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "escalation_window_expired_resets",
+      "description": "Re-asking 18001 ms later resets to Step 1",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 28001
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "different_directive_resets_escalation",
+      "description": "Switching directive after a refusal resets to Step 1",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "GoAggressive",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 12000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "triple_insist_reaches_step3",
+      "description": "Two refusals then a third insist reaches Step 3 and grumbles",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 12000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 2,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 2
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 14000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 3,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe_mode_second_insist_never_refuses",
+      "description": "Safe Mode (ChaosSubtle) non-urgent: Step 1 may refuse, but the Step 2 insist is clamped to GrumbledComply (Phase 2 fix)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 1,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 1,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 16000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 2,
+            "wasSafeModeClamped": true,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe_flag_step2_potion_refusal_grumbled",
+      "description": "SafeMode flag ON (FullGremlin) potion hoarder: a non-urgent Step 1 UsePotions refusal is allowed, but the Step 2 raw refusal is clamped to GrumbledComply",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "UsePotions",
+            "forceComply": false,
+            "safeMode": true,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "hoards potions until act 3",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "UsePotions",
+            "forceComply": false,
+            "safeMode": true,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "hoards potions until act 3",
+            "nowMs": 15000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 2,
+            "wasSafeModeClamped": true,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "step1_comply_high_probability",
+      "description": "Agreeable, friendly bot complies cleanly at Step 1 (pComply >= 0.65)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "GoAggressive",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 2,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": 4,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": true
+          },
+          "expected": {
+            "outcome": "Comply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "step1_comply_low_probability_grumbles",
+      "description": "Disagreeable bot whose roll still complies grumbles at Step 1 (pComply < 0.65)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "FocusTarget",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": -1,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": true,
+            "lowComplianceRelevant": true
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "rivalry_le_minus2_grumbles",
+      "description": "RelationshipScore <= -2 always grumbles on compliance",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "GoAggressive",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 2,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": -2,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "quirk_conflict_grumbles",
+      "description": "Quirk conflict ('hates resting' vs MendMe) grumbles on compliance",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "MendMe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 2,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": 4,
+            "quirk": "hates resting",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "GrumbledComply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid_seat_never_escalates",
+      "description": "Out-of-range seat 7 never tracks pending state (always Step 1)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 7,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 7,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 12000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset_combat_clears_pending",
+      "description": "ResetCombat between asks clears pending pushback (Step 1 again)",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        },
+        {
+          "op": "ResetCombat"
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "PlaySafe",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 3,
+            "urgencyPermille": 0,
+            "agreeableness": 0,
+            "relationshipScore": 0,
+            "quirk": "",
+            "nowMs": 12000
+          },
+          "oracle": {
+            "rawComply": false,
+            "lowCompliance": false,
+            "lowComplianceRelevant": false
+          },
+          "expected": {
+            "outcome": "Refuse",
+            "applyMechanicalDirective": false,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": true,
+            "pendingAskCount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "resolved_order_next_ask_is_fresh",
+      "description": "After a compliance, re-issuing the same order inside 18 s is a fresh Step 1",
+      "steps": [
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "GoAggressive",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 2,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": 4,
+            "quirk": "",
+            "nowMs": 10000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": true
+          },
+          "expected": {
+            "outcome": "Comply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        },
+        {
+          "op": "Evaluate",
+          "request": {
+            "seatIndex": 1,
+            "directive": "GoAggressive",
+            "forceComply": false,
+            "safeMode": false,
+            "chaosLevel": 2,
+            "urgencyPermille": 0,
+            "agreeableness": 1,
+            "relationshipScore": 4,
+            "quirk": "",
+            "nowMs": 12000
+          },
+          "oracle": {
+            "rawComply": true,
+            "lowCompliance": false,
+            "lowComplianceRelevant": true
+          },
+          "expected": {
+            "outcome": "Comply",
+            "applyMechanicalDirective": true,
+            "createsMendDebt": false,
+            "escalationStep": 1,
+            "wasSafeModeClamped": false,
+            "pendingActive": false,
+            "pendingAskCount": 0
+          }
+        }
+      ]
+    }
+  ]
+}

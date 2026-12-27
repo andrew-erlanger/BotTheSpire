@@ -1,0 +1,197 @@
+{
+  "spec": "BotTheSpireSpec.DecisionCoverage",
+  "theorems": ["decision_kind_total_and_disjoint", "handled_iff_non_none_surface", "all_non_none_surfaces_covered", "card_select_kind_total_and_disjoint"],
+  "decisionKinds": [
+    {
+      "id": 0,
+      "name": "None",
+      "isHandled": false,
+      "isExempt": true,
+      "evalSurface": "None"
+    },
+    {
+      "id": 1,
+      "name": "Map",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "Map"
+    },
+    {
+      "id": 2,
+      "name": "Combat",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "Combat"
+    },
+    {
+      "id": 3,
+      "name": "CardSelect",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "CardSelect"
+    },
+    {
+      "id": 4,
+      "name": "Reward",
+      "isHandled": false,
+      "isExempt": true,
+      "evalSurface": "None"
+    },
+    {
+      "id": 5,
+      "name": "CardReward",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "CardReward"
+    },
+    {
+      "id": 6,
+      "name": "Event",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "Event"
+    },
+    {
+      "id": 7,
+      "name": "Shop",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "Shop"
+    },
+    {
+      "id": 8,
+      "name": "Rest",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "RestSite"
+    },
+    {
+      "id": 9,
+      "name": "Treasure",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "Relic"
+    },
+    {
+      "id": 10,
+      "name": "Confirm",
+      "isHandled": false,
+      "isExempt": true,
+      "evalSurface": "None"
+    },
+    {
+      "id": 11,
+      "name": "Bundle",
+      "isHandled": true,
+      "isExempt": false,
+      "evalSurface": "Bundle"
+    },
+    {
+      "id": 12,
+      "name": "Crystal",
+      "isHandled": false,
+      "isExempt": true,
+      "evalSurface": "None"
+    },
+    {
+      "id": 13,
+      "name": "Terminal",
+      "isHandled": false,
+      "isExempt": true,
+      "evalSurface": "None"
+    }
+  ],
+  "cardSelectKinds": [
+    {
+      "id": 0,
+      "name": "Unknown",
+      "isHandled": false,
+      "isExempt": true,
+      "displayLabel": "Card Select"
+    },
+    {
+      "id": 1,
+      "name": "SimpleGrid",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Card Select"
+    },
+    {
+      "id": 2,
+      "name": "SimpleGridRewards",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Card Select"
+    },
+    {
+      "id": 3,
+      "name": "CombatPile",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Pile Select"
+    },
+    {
+      "id": 4,
+      "name": "Hand",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Hand Select"
+    },
+    {
+      "id": 5,
+      "name": "HandDiscard",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Hand Discard"
+    },
+    {
+      "id": 6,
+      "name": "HandUpgrade",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Hand Upgrade"
+    },
+    {
+      "id": 7,
+      "name": "DeckUpgrade",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Smith Upgrade"
+    },
+    {
+      "id": 8,
+      "name": "DeckTransform",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Transform"
+    },
+    {
+      "id": 9,
+      "name": "DeckEnchant",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Enchant"
+    },
+    {
+      "id": 10,
+      "name": "DeckRemoval",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Card Removal"
+    },
+    {
+      "id": 11,
+      "name": "DeckGeneric",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Deck Select"
+    },
+    {
+      "id": 12,
+      "name": "ChooseACard",
+      "isHandled": true,
+      "isExempt": false,
+      "displayLabel": "Choose a Card"
+    }
+  ]
+}

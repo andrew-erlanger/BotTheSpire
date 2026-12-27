@@ -1,0 +1,1101 @@
+{
+  "spec": "BotTheSpireSpec.MoveBadges",
+  "theorems": ["single_legal_gets_full_mass", "illegal_never_steals_mass", "renormalized_never_exceeds_100pct", "forced_single_choice_suppressed", "end_turn_badge_requires_other_highlighted", "forced_end_turn_never_warns", "forced_end_turn_end_to_end", "feed_implies_show", "better_trans", "better_total", "sorted_perm_unique", "rank_input_order_independent", "gm_pick_iff_rank_one", "gm_pick_unique", "gm_pick_has_max_mass", "legacy_comparator_has_cycle", "suboptimal_aimed_never_gold", "low_nonoptimal_always_warns", "global_best_always_gold", "gold_iff_global_best", "best_target_for_card_always_shown", "blunder_never_shows_high_pct", "zero_blunder_shows_zero", "aimed_better_trans", "aimed_better_total", "rank_gold_only_for_global_best", "rank_head_shown_with_max_prob"],
+  "maskVectors": [
+    {
+      "id": "forced_end_turn_zero_raw_gets_100pct",
+      "rawPpm": [400000, 300000, 0],
+      "legalMask": [false, false, true],
+      "count": 3,
+      "expected": {
+        "returnValue": 1,
+        "destBp": [0, 0, 10000]
+      }
+    },
+    {
+      "id": "forced_end_turn_4pct_raw_gets_100pct",
+      "rawPpm": [500000, 300000, 40000],
+      "legalMask": [false, false, true],
+      "count": 3,
+      "expected": {
+        "returnValue": 1,
+        "destBp": [0, 0, 10000]
+      }
+    },
+    {
+      "id": "two_legal_renormalized",
+      "rawPpm": [600000, 200000, 200000],
+      "legalMask": [true, false, true],
+      "count": 3,
+      "expected": {
+        "returnValue": 2,
+        "destBp": [7500, 0, 2500]
+      }
+    },
+    {
+      "id": "all_illegal_returns_zero",
+      "rawPpm": [500000, 500000],
+      "legalMask": [false, false],
+      "count": 2,
+      "expected": {
+        "returnValue": 0,
+        "destBp": [0, 0]
+      }
+    },
+    {
+      "id": "multiple_legal_zero_mass_returns_zero",
+      "rawPpm": [0, 0],
+      "legalMask": [true, true],
+      "count": 2,
+      "expected": {
+        "returnValue": 0,
+        "destBp": [0, 0]
+      }
+    },
+    {
+      "id": "negative_raw_treated_as_zero",
+      "rawPpm": [-5, 300000],
+      "legalMask": [true, true],
+      "count": 2,
+      "expected": {
+        "returnValue": 2,
+        "destBp": [0, 10000]
+      }
+    },
+    {
+      "id": "count_truncates_rows",
+      "rawPpm": [100000, 100000, 800000],
+      "legalMask": [true, true, true],
+      "count": 2,
+      "expected": {
+        "returnValue": 2,
+        "destBp": [5000, 5000]
+      }
+    },
+    {
+      "id": "non_positive_count_returns_zero",
+      "rawPpm": [100000, 900000],
+      "legalMask": [true, true],
+      "count": 0,
+      "expected": {
+        "returnValue": 0,
+        "destBp": []
+      }
+    },
+    {
+      "id": "three_way_rounding",
+      "rawPpm": [333333, 333333, 333333],
+      "legalMask": [true, true, true],
+      "count": 3,
+      "expected": {
+        "returnValue": 3,
+        "destBp": [3333, 3333, 3333]
+      }
+    },
+    {
+      "id": "single_legal_one_ppm_gets_100pct",
+      "rawPpm": [1, 999999],
+      "legalMask": [true, false],
+      "count": 2,
+      "expected": {
+        "returnValue": 1,
+        "destBp": [10000, 0]
+      }
+    }
+  ],
+  "endTurnBadgeVectors": [
+    {
+      "id": "forced_end_turn_only_legal_no_pill",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 400,
+      "otherPlayableActions": 0,
+      "otherHighlightedActions": 0,
+      "expected": {
+        "showBadge": false,
+        "isLowWarn": false,
+        "displayPct": 0
+      }
+    },
+    {
+      "id": "forced_end_turn_stale_highlight_no_pill",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 400,
+      "otherPlayableActions": 0,
+      "otherHighlightedActions": 2,
+      "expected": {
+        "showBadge": false,
+        "isLowWarn": false,
+        "displayPct": 0
+      }
+    },
+    {
+      "id": "other_playable_not_highlighted_no_pill",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 400,
+      "otherPlayableActions": 2,
+      "otherHighlightedActions": 0,
+      "expected": {
+        "showBadge": false,
+        "isLowWarn": false,
+        "displayPct": 0
+      }
+    },
+    {
+      "id": "low_prob_with_alternative_warns",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 400,
+      "otherPlayableActions": 2,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": true,
+        "displayPct": 4
+      }
+    },
+    {
+      "id": "healthy_prob_no_warn",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 3000,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": false,
+        "displayPct": 30
+      }
+    },
+    {
+      "id": "boundary_1200bp_not_low",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 1200,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": false,
+        "displayPct": 12
+      }
+    },
+    {
+      "id": "boundary_1199bp_low",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 1199,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": true,
+        "displayPct": 12
+      }
+    },
+    {
+      "id": "already_in_main_slots_no_pill",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": true,
+      "renormalizedEndTurnBp": 400,
+      "otherPlayableActions": 2,
+      "otherHighlightedActions": 2,
+      "expected": {
+        "showBadge": false,
+        "isLowWarn": false,
+        "displayPct": 0
+      }
+    },
+    {
+      "id": "no_end_turn_action_no_pill",
+      "hasEndTurnAction": false,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 400,
+      "otherPlayableActions": 2,
+      "otherHighlightedActions": 2,
+      "expected": {
+        "showBadge": false,
+        "isLowWarn": false,
+        "displayPct": 0
+      }
+    },
+    {
+      "id": "bankers_rounding_12_5_to_12",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 1250,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": false,
+        "displayPct": 12
+      }
+    },
+    {
+      "id": "bankers_rounding_37_5_to_38",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 3750,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": false,
+        "displayPct": 38
+      }
+    },
+    {
+      "id": "over_100pct_clamped",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": 15000,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": false,
+        "displayPct": 100
+      }
+    },
+    {
+      "id": "negative_prob_clamped_and_warns",
+      "hasEndTurnAction": true,
+      "endTurnAlreadyInMainSlots": false,
+      "renormalizedEndTurnBp": -300,
+      "otherPlayableActions": 1,
+      "otherHighlightedActions": 1,
+      "expected": {
+        "showBadge": true,
+        "isLowWarn": true,
+        "displayPct": 0
+      }
+    }
+  ],
+  "suppressVectors": [
+    {
+      "fromTutor": true,
+      "distinctLegalChoices": -1,
+      "expectedSuppress": true
+    },
+    {
+      "fromTutor": true,
+      "distinctLegalChoices": 0,
+      "expectedSuppress": true
+    },
+    {
+      "fromTutor": true,
+      "distinctLegalChoices": 1,
+      "expectedSuppress": true
+    },
+    {
+      "fromTutor": true,
+      "distinctLegalChoices": 2,
+      "expectedSuppress": false
+    },
+    {
+      "fromTutor": true,
+      "distinctLegalChoices": 5,
+      "expectedSuppress": false
+    },
+    {
+      "fromTutor": false,
+      "distinctLegalChoices": -1,
+      "expectedSuppress": false
+    },
+    {
+      "fromTutor": false,
+      "distinctLegalChoices": 0,
+      "expectedSuppress": false
+    },
+    {
+      "fromTutor": false,
+      "distinctLegalChoices": 1,
+      "expectedSuppress": false
+    },
+    {
+      "fromTutor": false,
+      "distinctLegalChoices": 2,
+      "expectedSuppress": false
+    },
+    {
+      "fromTutor": false,
+      "distinctLegalChoices": 5,
+      "expectedSuppress": false
+    }
+  ],
+  "showFeedVectors": [
+    {
+      "isAfkAutopilot": false,
+      "isTutorEffective": false,
+      "showTutorMoveBadges": false,
+      "expectedShouldShow": false,
+      "expectedShouldFeedFromTutor": false
+    },
+    {
+      "isAfkAutopilot": false,
+      "isTutorEffective": false,
+      "showTutorMoveBadges": true,
+      "expectedShouldShow": false,
+      "expectedShouldFeedFromTutor": false
+    },
+    {
+      "isAfkAutopilot": false,
+      "isTutorEffective": true,
+      "showTutorMoveBadges": false,
+      "expectedShouldShow": false,
+      "expectedShouldFeedFromTutor": false
+    },
+    {
+      "isAfkAutopilot": false,
+      "isTutorEffective": true,
+      "showTutorMoveBadges": true,
+      "expectedShouldShow": true,
+      "expectedShouldFeedFromTutor": true
+    },
+    {
+      "isAfkAutopilot": true,
+      "isTutorEffective": false,
+      "showTutorMoveBadges": false,
+      "expectedShouldShow": true,
+      "expectedShouldFeedFromTutor": false
+    },
+    {
+      "isAfkAutopilot": true,
+      "isTutorEffective": false,
+      "showTutorMoveBadges": true,
+      "expectedShouldShow": true,
+      "expectedShouldFeedFromTutor": false
+    },
+    {
+      "isAfkAutopilot": true,
+      "isTutorEffective": true,
+      "showTutorMoveBadges": false,
+      "expectedShouldShow": true,
+      "expectedShouldFeedFromTutor": false
+    },
+    {
+      "isAfkAutopilot": true,
+      "isTutorEffective": true,
+      "showTutorMoveBadges": true,
+      "expectedShouldShow": true,
+      "expectedShouldFeedFromTutor": false
+    }
+  ],
+  "thresholdVectors": [
+    {
+      "rankIndex": 0,
+      "probabilityBp": 499,
+      "expectedMeets": false
+    },
+    {
+      "rankIndex": 0,
+      "probabilityBp": 500,
+      "expectedMeets": true
+    },
+    {
+      "rankIndex": 0,
+      "probabilityBp": 0,
+      "expectedMeets": false
+    },
+    {
+      "rankIndex": 1,
+      "probabilityBp": 1199,
+      "expectedMeets": false
+    },
+    {
+      "rankIndex": 1,
+      "probabilityBp": 1200,
+      "expectedMeets": true
+    },
+    {
+      "rankIndex": 2,
+      "probabilityBp": 1200,
+      "expectedMeets": true
+    },
+    {
+      "rankIndex": 2,
+      "probabilityBp": 5000,
+      "expectedMeets": true
+    },
+    {
+      "rankIndex": 3,
+      "probabilityBp": 9000,
+      "expectedMeets": false
+    },
+    {
+      "rankIndex": -1,
+      "probabilityBp": 5000,
+      "expectedMeets": false
+    },
+    {
+      "rankIndex": 0,
+      "probabilityBp": -100,
+      "expectedMeets": false
+    }
+  ],
+  "rankVectors": [
+    {
+      "id": "strike51_vs_venerate47_playtest",
+      "description": "Live playtest: Strike split 26% + 25% = 51% beats Venerate 47%; End Turn 2%",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "CARD:STRIKE_REGENT:0:1", "probPpm": 260000, "scoreMicro": 1100000},
+        {"rowIndex": 1, "groupKey": "CARD:STRIKE_REGENT:0:1", "probPpm": 250000, "scoreMicro": 1050000},
+        {"rowIndex": 2, "groupKey": "CARD:VENERATE:0:1", "probPpm": 470000, "scoreMicro": 1680000},
+        {"rowIndex": 3, "groupKey": "END_TURN", "probPpm": 20000, "scoreMicro": -1500000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "CARD:STRIKE_REGENT:0:1", "representativeRow": 0, "totalBp": 5100, "bestRowScoreMicro": 1100000, "rankIndex": 0},
+          {"groupKey": "CARD:VENERATE:0:1", "representativeRow": 2, "totalBp": 4700, "bestRowScoreMicro": 1680000, "rankIndex": 1},
+          {"groupKey": "END_TURN", "representativeRow": 3, "totalBp": 200, "bestRowScoreMicro": -1500000, "rankIndex": 2}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "CARD:STRIKE_REGENT:0:1", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "CARD:VENERATE:0:1", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "END_TURN", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "three_identical_strikes_aggregate_above_defend",
+      "description": "Three Strike copies (58%) outrank a single Defend (42%); rep = highest-scoring copy",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "CARD:STRIKE_IRONCLAD:0:1", "probPpm": 200000, "scoreMicro": 800000},
+        {"rowIndex": 1, "groupKey": "CARD:STRIKE_IRONCLAD:0:1", "probPpm": 200000, "scoreMicro": 850000},
+        {"rowIndex": 2, "groupKey": "CARD:STRIKE_IRONCLAD:0:1", "probPpm": 180000, "scoreMicro": 720000},
+        {"rowIndex": 3, "groupKey": "CARD:DEFEND_IRONCLAD:0:1", "probPpm": 420000, "scoreMicro": 1550000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "CARD:STRIKE_IRONCLAD:0:1", "representativeRow": 1, "totalBp": 5800, "bestRowScoreMicro": 850000, "rankIndex": 0},
+          {"groupKey": "CARD:DEFEND_IRONCLAD:0:1", "representativeRow": 3, "totalBp": 4200, "bestRowScoreMicro": 1550000, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "CARD:STRIKE_IRONCLAD:0:1", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "CARD:DEFEND_IRONCLAD:0:1", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "bundle_four_way",
+      "description": "Bundle choice: four singleton groups sorted by mass",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "BUNDLE:0", "probPpm": 140000, "scoreMicro": 400000},
+        {"rowIndex": 1, "groupKey": "BUNDLE:1", "probPpm": 680000, "scoreMicro": 2100000},
+        {"rowIndex": 2, "groupKey": "BUNDLE:2", "probPpm": 120000, "scoreMicro": 200000},
+        {"rowIndex": 3, "groupKey": "BUNDLE:SKIP", "probPpm": 60000, "scoreMicro": -500000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "BUNDLE:1", "representativeRow": 1, "totalBp": 6800, "bestRowScoreMicro": 2100000, "rankIndex": 0},
+          {"groupKey": "BUNDLE:0", "representativeRow": 0, "totalBp": 1400, "bestRowScoreMicro": 400000, "rankIndex": 1},
+          {"groupKey": "BUNDLE:2", "representativeRow": 2, "totalBp": 1200, "bestRowScoreMicro": 200000, "rankIndex": 2},
+          {"groupKey": "BUNDLE:SKIP", "representativeRow": 3, "totalBp": 600, "bestRowScoreMicro": -500000, "rankIndex": 3}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "BUNDLE:0", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "BUNDLE:1", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "BUNDLE:2", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "BUNDLE:SKIP", "expectedIsGmPick": false, "expectedMatchedRank": 3},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "legacy_cycle_near_tie_chain",
+      "description": "Masses 8 ppm apart (inside the old 1e-5 tolerance) formed a legacy 3-cycle; exact order is C > B > A",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "A", "probPpm": 300000, "scoreMicro": 500000},
+        {"rowIndex": 1, "groupKey": "B", "probPpm": 300008, "scoreMicro": 500000},
+        {"rowIndex": 2, "groupKey": "C", "probPpm": 300016, "scoreMicro": 500000},
+        {"rowIndex": 3, "groupKey": "D", "probPpm": 99976, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "C", "representativeRow": 2, "totalBp": 3000, "bestRowScoreMicro": 500000, "rankIndex": 0},
+          {"groupKey": "B", "representativeRow": 1, "totalBp": 3000, "bestRowScoreMicro": 500000, "rankIndex": 1},
+          {"groupKey": "A", "representativeRow": 0, "totalBp": 3000, "bestRowScoreMicro": 500000, "rankIndex": 2},
+          {"groupKey": "D", "representativeRow": 3, "totalBp": 1000, "bestRowScoreMicro": 0, "rankIndex": 3}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "A", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "B", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "C", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "D", "expectedIsGmPick": false, "expectedMatchedRank": 3},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "legacy_cycle_near_tie_chain_rotated",
+      "description": "Same groups as legacy_cycle_near_tie_chain in rotated input order: identical ranking",
+      "rows": [
+        {"rowIndex": 2, "groupKey": "C", "probPpm": 300016, "scoreMicro": 500000},
+        {"rowIndex": 3, "groupKey": "D", "probPpm": 99976, "scoreMicro": 0},
+        {"rowIndex": 0, "groupKey": "A", "probPpm": 300000, "scoreMicro": 500000},
+        {"rowIndex": 1, "groupKey": "B", "probPpm": 300008, "scoreMicro": 500000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "C", "representativeRow": 2, "totalBp": 3000, "bestRowScoreMicro": 500000, "rankIndex": 0},
+          {"groupKey": "B", "representativeRow": 1, "totalBp": 3000, "bestRowScoreMicro": 500000, "rankIndex": 1},
+          {"groupKey": "A", "representativeRow": 0, "totalBp": 3000, "bestRowScoreMicro": 500000, "rankIndex": 2},
+          {"groupKey": "D", "representativeRow": 3, "totalBp": 1000, "bestRowScoreMicro": 0, "rankIndex": 3}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "C", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "D", "expectedIsGmPick": false, "expectedMatchedRank": 3},
+          {"groupKey": "A", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "B", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "one_ppm_mass_gap_decides",
+      "description": "A 1 ppm mass gap outranks a much higher score (old code fell through to score)",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "LOW_SCORE", "probPpm": 500001, "scoreMicro": -2000000},
+        {"rowIndex": 1, "groupKey": "HIGH_SCORE", "probPpm": 499999, "scoreMicro": 3000000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "LOW_SCORE", "representativeRow": 0, "totalBp": 5000, "bestRowScoreMicro": -2000000, "rankIndex": 0},
+          {"groupKey": "HIGH_SCORE", "representativeRow": 1, "totalBp": 5000, "bestRowScoreMicro": 3000000, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "LOW_SCORE", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "HIGH_SCORE", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "exact_mass_tie_breaks_on_score",
+      "description": "Equal summed mass: higher representative score wins",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "X", "probPpm": 250000, "scoreMicro": 900000},
+        {"rowIndex": 1, "groupKey": "Y", "probPpm": 250000, "scoreMicro": 1200000},
+        {"rowIndex": 2, "groupKey": "Z", "probPpm": 500000, "scoreMicro": 100000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "Z", "representativeRow": 2, "totalBp": 5000, "bestRowScoreMicro": 100000, "rankIndex": 0},
+          {"groupKey": "Y", "representativeRow": 1, "totalBp": 2500, "bestRowScoreMicro": 1200000, "rankIndex": 1},
+          {"groupKey": "X", "representativeRow": 0, "totalBp": 2500, "bestRowScoreMicro": 900000, "rankIndex": 2}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "X", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "Y", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "Z", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "exact_mass_and_score_tie_breaks_on_row",
+      "description": "Equal mass and score: lower representative RowIndex wins, regardless of input order",
+      "rows": [
+        {"rowIndex": 5, "groupKey": "LATE_ROW", "probPpm": 400000, "scoreMicro": 700000},
+        {"rowIndex": 2, "groupKey": "EARLY_ROW", "probPpm": 400000, "scoreMicro": 700000},
+        {"rowIndex": 9, "groupKey": "REST", "probPpm": 200000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "EARLY_ROW", "representativeRow": 2, "totalBp": 4000, "bestRowScoreMicro": 700000, "rankIndex": 0},
+          {"groupKey": "LATE_ROW", "representativeRow": 5, "totalBp": 4000, "bestRowScoreMicro": 700000, "rankIndex": 1},
+          {"groupKey": "REST", "representativeRow": 9, "totalBp": 2000, "bestRowScoreMicro": 0, "rankIndex": 2}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "LATE_ROW", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "EARLY_ROW", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "REST", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "duplicate_row_index_breaks_on_first_order",
+      "description": "Malformed duplicate RowIndex with equal mass/score: first appearance wins (deterministic)",
+      "rows": [
+        {"rowIndex": 1, "groupKey": "FIRST", "probPpm": 500000, "scoreMicro": 0},
+        {"rowIndex": 1, "groupKey": "SECOND", "probPpm": 500000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": false,
+      "expected": {
+        "ranked": [
+          {"groupKey": "FIRST", "representativeRow": 1, "totalBp": 5000, "bestRowScoreMicro": 0, "rankIndex": 0},
+          {"groupKey": "SECOND", "representativeRow": 1, "totalBp": 5000, "bestRowScoreMicro": 0, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "FIRST", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "SECOND", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "empty_keys_skipped_and_excluded_from_mass",
+      "description": "Rows with an empty GroupKey are skipped and excluded from the renormalisation mass",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "", "probPpm": 900000, "scoreMicro": 5000000},
+        {"rowIndex": 1, "groupKey": "P", "probPpm": 60000, "scoreMicro": 100000},
+        {"rowIndex": 2, "groupKey": "Q", "probPpm": 40000, "scoreMicro": 200000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "P", "representativeRow": 1, "totalBp": 6000, "bestRowScoreMicro": 100000, "rankIndex": 0},
+          {"groupKey": "Q", "representativeRow": 2, "totalBp": 4000, "bestRowScoreMicro": 200000, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "P", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "Q", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "non_finite_score_falls_back_to_probability",
+      "description": "A non-finite RowScore falls back to the row probability for representative choice",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "G", "probPpm": 300000, "scoreMicro": null},
+        {"rowIndex": 1, "groupKey": "G", "probPpm": 200000, "scoreMicro": 250000},
+        {"rowIndex": 2, "groupKey": "H", "probPpm": 500000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "G", "representativeRow": 0, "totalBp": 5000, "bestRowScoreMicro": 300000, "rankIndex": 0},
+          {"groupKey": "H", "representativeRow": 2, "totalBp": 5000, "bestRowScoreMicro": 0, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "G", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "H", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "rep_score_tie_breaks_on_probability_then_row",
+      "description": "Within a group: equal scores pick the higher-probability row, then the lower row",
+      "rows": [
+        {"rowIndex": 4, "groupKey": "G", "probPpm": 100000, "scoreMicro": 600000},
+        {"rowIndex": 3, "groupKey": "G", "probPpm": 300000, "scoreMicro": 600000},
+        {"rowIndex": 1, "groupKey": "G", "probPpm": 300000, "scoreMicro": 600000},
+        {"rowIndex": 0, "groupKey": "H", "probPpm": 300000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "G", "representativeRow": 1, "totalBp": 7000, "bestRowScoreMicro": 600000, "rankIndex": 0},
+          {"groupKey": "H", "representativeRow": 0, "totalBp": 3000, "bestRowScoreMicro": 0, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "G", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "H", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "negative_probability_treated_as_zero",
+      "description": "Negative / non-finite probabilities contribute zero mass",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "NEG", "probPpm": -5, "scoreMicro": 900000},
+        {"rowIndex": 1, "groupKey": "POS", "probPpm": 400000, "scoreMicro": 100000},
+        {"rowIndex": 2, "groupKey": "POS2", "probPpm": 100000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "POS", "representativeRow": 1, "totalBp": 8000, "bestRowScoreMicro": 100000, "rankIndex": 0},
+          {"groupKey": "POS2", "representativeRow": 2, "totalBp": 2000, "bestRowScoreMicro": 0, "rankIndex": 1},
+          {"groupKey": "NEG", "representativeRow": 0, "totalBp": 0, "bestRowScoreMicro": 900000, "rankIndex": 2}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "NEG", "expectedIsGmPick": false, "expectedMatchedRank": 2},
+          {"groupKey": "POS", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "POS2", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "unnormalised_mass_renormalises",
+      "description": "Raw masses summing to 2.0 are renormalised to 100%",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "A", "probPpm": 1500000, "scoreMicro": 0},
+        {"rowIndex": 1, "groupKey": "B", "probPpm": 500000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "A", "representativeRow": 0, "totalBp": 7500, "bestRowScoreMicro": 0, "rankIndex": 0},
+          {"groupKey": "B", "representativeRow": 1, "totalBp": 2500, "bestRowScoreMicro": 0, "rankIndex": 1}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "A", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "B", "expectedIsGmPick": false, "expectedMatchedRank": 1},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "zero_total_mass_returns_empty",
+      "description": "Total mass <= 1e-6 returns an empty ranking",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "A", "probPpm": 1, "scoreMicro": 0},
+        {"rowIndex": 1, "groupKey": "B", "probPpm": 0, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [],
+        "gmPickChecks": [
+          {"groupKey": "A", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "B", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "all_empty_keys_returns_empty",
+      "description": "No non-empty GroupKey returns an empty ranking",
+      "rows": [
+        {"rowIndex": 0, "groupKey": "", "probPpm": 600000, "scoreMicro": 0},
+        {"rowIndex": 1, "groupKey": "", "probPpm": 400000, "scoreMicro": 0}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [],
+        "gmPickChecks": [
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "empty_input_returns_empty",
+      "description": "Empty input returns an empty ranking",
+      "rows": [],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [],
+        "gmPickChecks": [
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    },
+    {
+      "id": "single_group_is_gm_pick",
+      "description": "A single group is rank #1 with 100%",
+      "rows": [
+        {"rowIndex": 7, "groupKey": "ONLY", "probPpm": 30000, "scoreMicro": -100000}
+      ],
+      "distinctRowIndices": true,
+      "expected": {
+        "ranked": [
+          {"groupKey": "ONLY", "representativeRow": 7, "totalBp": 10000, "bestRowScoreMicro": -100000, "rankIndex": 0}
+        ],
+        "gmPickChecks": [
+          {"groupKey": "ONLY", "expectedIsGmPick": true, "expectedMatchedRank": 0},
+          {"groupKey": "NOT_PRESENT", "expectedIsGmPick": false, "expectedMatchedRank": null},
+          {"groupKey": "", "expectedIsGmPick": false, "expectedMatchedRank": null}
+        ]
+      }
+    }
+  ],
+  "aimedTargetClassifyVectors": [
+    {"probMillionths": -5, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": -5, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": -5, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": -5, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 0, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 0, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 0, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 0, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 1, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 1, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 1, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 1, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 4999, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 4999, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 4999, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 4999, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 5000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 5000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}},
+    {"probMillionths": 5000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 5000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 9999, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 1}},
+    {"probMillionths": 9999, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 1}},
+    {"probMillionths": 9999, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 9999, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 10000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 1}},
+    {"probMillionths": 10000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 1}},
+    {"probMillionths": 10000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 10000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 1}},
+    {"probMillionths": 15000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}},
+    {"probMillionths": 15000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}},
+    {"probMillionths": 15000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 2}},
+    {"probMillionths": 15000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 2}},
+    {"probMillionths": 20000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}},
+    {"probMillionths": 20000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}},
+    {"probMillionths": 20000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 2}},
+    {"probMillionths": 20000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 2}},
+    {"probMillionths": 25000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}},
+    {"probMillionths": 25000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}},
+    {"probMillionths": 25000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 2}},
+    {"probMillionths": 25000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 2}},
+    {"probMillionths": 35000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 4}},
+    {"probMillionths": 35000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 4}},
+    {"probMillionths": 35000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 4}},
+    {"probMillionths": 35000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 4}},
+    {"probMillionths": 119999, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 12}},
+    {"probMillionths": 119999, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 12}},
+    {"probMillionths": 119999, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 119999, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 120000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 120000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 120000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 120000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 125000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 125000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 125000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 125000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 12}},
+    {"probMillionths": 250000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 25}},
+    {"probMillionths": 250000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 25}},
+    {"probMillionths": 250000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 25}},
+    {"probMillionths": 250000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 25}},
+    {"probMillionths": 600000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 60}},
+    {"probMillionths": 600000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 60}},
+    {"probMillionths": 600000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 60}},
+    {"probMillionths": 600000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 60}},
+    {"probMillionths": 999999, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 999999, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 999999, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 999999, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1000000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1000000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1000000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1000000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1500000, "isGlobalBestAction": false, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1500000, "isGlobalBestAction": false, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1500000, "isGlobalBestAction": true, "isBestTargetForCard": false, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100}},
+    {"probMillionths": 1500000, "isGlobalBestAction": true, "isBestTargetForCard": true, "expected": {"showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100}}
+  ],
+  "aimedTargetRankVectors": [
+    {
+      "id": "single_enemy_blunder_strike_2pct",
+      "description": "Live playtest: 2% blunder Strike vs a lone enemy is Crimson ⚠ 2%, never Gold ★ 100%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 20000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 20000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}
+      ]
+    },
+    {
+      "id": "two_enemies_blunder_3_and_1_defend_96",
+      "description": "Strike 3% on A / 1% on B while Defend is 96%: A ⚠ 3% first, B ⚠ 1%, no Gold",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 30000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 10000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 30000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 3},
+        {"targetOrder": 1, "probMillionths": 10000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 1}
+      ]
+    },
+    {
+      "id": "two_enemies_blunder_least_bad_listed_first",
+      "description": "Same blunder with B the least-bad enemy: B ⚠ 3% ranked first",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 10000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 30000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 1, "probMillionths": 30000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 3},
+        {"targetOrder": 0, "probMillionths": 10000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 1}
+      ]
+    },
+    {
+      "id": "global_best_strike_60_and_10",
+      "description": "Global #1 Strike 60% on A / 10% on B: A Gold ★ 60%, B Crimson ⚠ 10%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 600000, "isGlobalBestAction": true},
+        {"targetOrder": 1, "probMillionths": 100000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 600000, "isGlobalBestAction": true, "showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 60},
+        {"targetOrder": 1, "probMillionths": 100000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 10}
+      ]
+    },
+    {
+      "id": "global_best_strike_60_and_20",
+      "description": "Global #1 Strike 60% on A / 20% on B: A Gold ★ 60%, B Teal 20%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 600000, "isGlobalBestAction": true},
+        {"targetOrder": 1, "probMillionths": 200000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 600000, "isGlobalBestAction": true, "showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 60},
+        {"targetOrder": 1, "probMillionths": 200000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 20}
+      ]
+    },
+    {
+      "id": "zero_mass_card_single_enemy",
+      "description": "0% blunder card vs one enemy: Crimson ⚠ 0% shown (not hidden, not ★ 100%)",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 0, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 0, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}
+      ]
+    },
+    {
+      "id": "zero_mass_card_three_enemies",
+      "description": "0% blunder card vs three enemies: every living target shows ⚠ 0%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 0, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 0, "isGlobalBestAction": false},
+        {"targetOrder": 2, "probMillionths": 0, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 0, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0},
+        {"targetOrder": 1, "probMillionths": 0, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0},
+        {"targetOrder": 2, "probMillionths": 0, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 0}
+      ]
+    },
+    {
+      "id": "runner_up_card_25_vs_other_70",
+      "description": "Runner-up card 25% on A while another card is 70%: Teal 25% (no ★, no ⚠)",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 250000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 250000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 25}
+      ]
+    },
+    {
+      "id": "runner_up_card_25_and_5",
+      "description": "Runner-up 25% on A and 5% on B: A Teal 25%, B Crimson ⚠ 5%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 250000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 50000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 250000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 25},
+        {"targetOrder": 1, "probMillionths": 50000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 5}
+      ]
+    },
+    {
+      "id": "blunder_tiny_second_target_hidden",
+      "description": "Blunder 2% on A and 0.4% on B: A ⚠ 2% shown, B (< 1%, not best) hidden",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 20000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 4000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 20000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2},
+        {"targetOrder": 1, "probMillionths": 4000, "isGlobalBestAction": false, "showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}
+      ]
+    },
+    {
+      "id": "global_best_tiny_second_target_hidden",
+      "description": "Global #1 95% on A and 0.3% on B: A ★ 95%, B hidden",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 950000, "isGlobalBestAction": true},
+        {"targetOrder": 1, "probMillionths": 3000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 950000, "isGlobalBestAction": true, "showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 95},
+        {"targetOrder": 1, "probMillionths": 3000, "isGlobalBestAction": false, "showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}
+      ]
+    },
+    {
+      "id": "probability_tie_global_best_first",
+      "description": "Equal 30% joint mass: the global-best target ranks first and is the only Gold",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 300000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 300000, "isGlobalBestAction": true}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 1, "probMillionths": 300000, "isGlobalBestAction": true, "showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 30},
+        {"targetOrder": 0, "probMillionths": 300000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": false, "displayPct": 30}
+      ]
+    },
+    {
+      "id": "equal_low_ties_break_on_order",
+      "description": "Three equal 2% blunder targets: all ⚠ 2%, ordered by TargetOrder",
+      "targets": [
+        {"targetOrder": 2, "probMillionths": 20000, "isGlobalBestAction": false},
+        {"targetOrder": 0, "probMillionths": 20000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 20000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 0, "probMillionths": 20000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2},
+        {"targetOrder": 1, "probMillionths": 20000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2},
+        {"targetOrder": 2, "probMillionths": 20000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2}
+      ]
+    },
+    {
+      "id": "blunder_rounds_half_even",
+      "description": "0.5% best target rounds to ⚠ 0% (banker's), 1.5% to ⚠ 2%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": 5000, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 15000, "isGlobalBestAction": false}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 1, "probMillionths": 15000, "isGlobalBestAction": false, "showBadge": true, "isTop": false, "isLowWarn": true, "displayPct": 2},
+        {"targetOrder": 0, "probMillionths": 5000, "isGlobalBestAction": false, "showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}
+      ]
+    },
+    {
+      "id": "negative_and_over_one_clamped",
+      "description": "Negative mass clamps to 0; > 100% clamps to 100%",
+      "targets": [
+        {"targetOrder": 0, "probMillionths": -7, "isGlobalBestAction": false},
+        {"targetOrder": 1, "probMillionths": 1500000, "isGlobalBestAction": true}
+      ],
+      "expectedRanked": [
+        {"targetOrder": 1, "probMillionths": 1000000, "isGlobalBestAction": true, "showBadge": true, "isTop": true, "isLowWarn": false, "displayPct": 100},
+        {"targetOrder": 0, "probMillionths": 0, "isGlobalBestAction": false, "showBadge": false, "isTop": false, "isLowWarn": true, "displayPct": 0}
+      ]
+    },
+    {
+      "id": "empty_targets",
+      "description": "No living targets: empty ranking",
+      "targets": [],
+      "expectedRanked": []
+    }
+  ]
+}

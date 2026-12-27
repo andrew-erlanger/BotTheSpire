@@ -1,0 +1,627 @@
+{
+  "spec": "BotTheSpireSpec.TutorSemantics",
+  "theorems": ["normalizeTargetPercents_length", "normalizeTargetPercents_sum_100", "normalizeTargetPercents_bounded", "selectGoldTarget_unique_when_nonempty", "selectGoldTarget_achieves_max", "decision_surface_all_complete", "decision_surface_count", "canonical_overlay_names_handled", "unknown_overlay_emits_gap", "handled_surface_never_blank_when_legal", "multipick_remains_active_while_picks_remain", "multipick_done_clears_suggestions", "disabled_tutor_or_surface_no_suggestions", "mulligan_action_kind_all_complete", "mulligan_action_kind_count", "mulligan_intercepts_all_kinds_above_threshold", "mulligan_intercepts_rest_site_mend_ally", "mulligan_allows_when_disabled_or_bypassed_or_below_threshold", "mulligan_intercept_iff", "displayActNumber_ge_one", "displayActNumber_act2_tez", "displayActNumber_acts_0_to_3", "displayActNumber_injective", "clamped_deck_clears_top_hud", "clamped_deck_zero_topbar_overlap", "clamped_deck_inside_viewport"],
+  "targetNormVectors": [
+    {
+      "id": "joint_25pct_conditional",
+      "description": "Raw joint probs summing to 25% scale conditionally to [48, 32, 20] with gold=0",
+      "weights": [1200, 800, 500],
+      "expectedPercents": [48, 32, 20],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "split_70_30",
+      "description": "Standard 70/30 legal enemy target split",
+      "weights": [7000, 3000],
+      "expectedPercents": [70, 30],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "hamilton_3333_3333_3334",
+      "description": "Hamilton largest remainder gives +1 to idx 2",
+      "weights": [3333, 3333, 3334],
+      "expectedPercents": [33, 33, 34],
+      "expectedSum": 100,
+      "expectedGoldIndex": 2
+    },
+    {
+      "id": "all_zero_3",
+      "description": "All-zero 3-target fallback uses uniform Hamilton split [34, 33, 33]",
+      "weights": [0, 0, 0],
+      "expectedPercents": [34, 33, 33],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "all_zero_1",
+      "description": "All-zero single target becomes [100]",
+      "weights": [0],
+      "expectedPercents": [100],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "all_zero_4",
+      "description": "All-zero 4-target fallback splits evenly [25, 25, 25, 25]",
+      "weights": [0, 0, 0, 0],
+      "expectedPercents": [25, 25, 25, 25],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "all_zero_6",
+      "description": "All-zero 6-target fallback gives +1 to lowest 4 indices",
+      "weights": [0, 0, 0, 0, 0, 0],
+      "expectedPercents": [17, 17, 17, 17, 16, 16],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "equal_ones_3",
+      "description": "Equal positive weights [1, 1, 1] tie-break Hamilton bump to idx 0",
+      "weights": [1, 1, 1],
+      "expectedPercents": [34, 33, 33],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "single_5000",
+      "description": "Lone legal target with 50% raw joint mass becomes 100% conditional",
+      "weights": [5000],
+      "expectedPercents": [100],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "empty",
+      "description": "Empty legal target list returns [] and gold=null",
+      "weights": [],
+      "expectedPercents": [],
+      "expectedSum": 0,
+      "expectedGoldIndex": null
+    },
+    {
+      "id": "single_nonzero_among_zeros",
+      "description": "Lone positive target among zeros gets 100% and gold=2",
+      "weights": [0, 0, 1500, 0],
+      "expectedPercents": [0, 0, 100, 0],
+      "expectedSum": 100,
+      "expectedGoldIndex": 2
+    },
+    {
+      "id": "tie_max_weights_lowest_index",
+      "description": "Max weight tie breaks gold selection to lowest index",
+      "weights": [400, 400, 200],
+      "expectedPercents": [40, 40, 20],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "tiny_weights_large_skew",
+      "description": "Dominant target absorbs 100% after rounding",
+      "weights": [1, 1, 9998],
+      "expectedPercents": [0, 0, 100],
+      "expectedSum": 100,
+      "expectedGoldIndex": 2
+    },
+    {
+      "id": "five_enemies_remainder_tie",
+      "description": "5 equal targets split evenly to 20% each",
+      "weights": [1, 1, 1, 1, 1],
+      "expectedPercents": [20, 20, 20, 20, 20],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "seven_enemies_hamilton",
+      "description": "7 equal targets give +1 to lowest 2 indices",
+      "weights": [1, 1, 1, 1, 1, 1, 1],
+      "expectedPercents": [15, 15, 14, 14, 14, 14, 14],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    },
+    {
+      "id": "joint_tiny_2pct_1pct",
+      "description": "Small joint probs [200, 100] scale conditionally to [67, 33]",
+      "weights": [200, 100],
+      "expectedPercents": [67, 33],
+      "expectedSum": 100,
+      "expectedGoldIndex": 0
+    }
+  ],
+  "surfaceLookupVectors": [
+    {
+      "overlayName": "NCombatRoom.Card",
+      "expected": {
+        "status": "Handled",
+        "surface": "CombatCard"
+      }
+    },
+    {
+      "overlayName": "NCombatRoom.Target",
+      "expected": {
+        "status": "Handled",
+        "surface": "CombatTarget"
+      }
+    },
+    {
+      "overlayName": "NCardRewardSelectionScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "CardReward"
+      }
+    },
+    {
+      "overlayName": "NRewardsScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "Rewards"
+      }
+    },
+    {
+      "overlayName": "NMapScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "MapNode"
+      }
+    },
+    {
+      "overlayName": "NRestSiteRoom",
+      "expected": {
+        "status": "Handled",
+        "surface": "RestSite"
+      }
+    },
+    {
+      "overlayName": "NMerchantRoom",
+      "expected": {
+        "status": "Handled",
+        "surface": "Shop"
+      }
+    },
+    {
+      "overlayName": "NDeckUpgradeSelectScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "DeckUpgrade"
+      }
+    },
+    {
+      "overlayName": "NDeckEnchantSelectScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "DeckEnchant"
+      }
+    },
+    {
+      "overlayName": "NCombatPileCardSelectScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "CombatPileSelect"
+      }
+    },
+    {
+      "overlayName": "NSimpleCardSelectScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "SimpleCardSelect"
+      }
+    },
+    {
+      "overlayName": "NEventRoom",
+      "expected": {
+        "status": "Handled",
+        "surface": "EventAncient"
+      }
+    },
+    {
+      "overlayName": "NChooseACardSelectionScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "CardReward"
+      }
+    },
+    {
+      "overlayName": "NDeckTransformSelectScreen",
+      "expected": {
+        "status": "Handled",
+        "surface": "SimpleCardSelect"
+      }
+    },
+    {
+      "overlayName": "NAncientEventLayout",
+      "expected": {
+        "status": "Handled",
+        "surface": "EventAncient"
+      }
+    },
+    {
+      "overlayName": "NFutureBetaScreen",
+      "expected": {
+        "status": "UnhandledGap",
+        "overlayName": "NFutureBetaScreen"
+      }
+    },
+    {
+      "overlayName": "NUnknownMysteryOverlay",
+      "expected": {
+        "status": "UnhandledGap",
+        "overlayName": "NUnknownMysteryOverlay"
+      }
+    },
+    {
+      "overlayName": "",
+      "expected": {
+        "status": "UnhandledGap",
+        "overlayName": ""
+      }
+    }
+  ],
+  "multiPickVectors": [
+    {
+      "id": "kufida_enchant_step1",
+      "description": "Kufida 3-card enchant step 1 of 3 active",
+      "surface": "DeckEnchant",
+      "remainingPicks": 3,
+      "legalRemaining": 5,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 5
+    },
+    {
+      "id": "kufida_enchant_step2",
+      "description": "Kufida 3-card enchant step 2 of 3 stays active",
+      "surface": "DeckEnchant",
+      "remainingPicks": 2,
+      "legalRemaining": 4,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 4
+    },
+    {
+      "id": "kufida_enchant_step3",
+      "description": "Kufida 3-card enchant step 3 of 3 stays active",
+      "surface": "DeckEnchant",
+      "remainingPicks": 1,
+      "legalRemaining": 3,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 3
+    },
+    {
+      "id": "kufida_enchant_done",
+      "description": "Kufida 3-card enchant finished clears suggestions",
+      "surface": "DeckEnchant",
+      "remainingPicks": 0,
+      "legalRemaining": 2,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 0
+    },
+    {
+      "id": "map_node_active",
+      "description": "Map node 1-pick surface with 3 choices is non-blank",
+      "surface": "MapNode",
+      "remainingPicks": 1,
+      "legalRemaining": 3,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 3
+    },
+    {
+      "id": "rewards_active",
+      "description": "Rewards 1-pick surface with 2 choices is non-blank",
+      "surface": "Rewards",
+      "remainingPicks": 1,
+      "legalRemaining": 2,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 2
+    },
+    {
+      "id": "tutor_disabled",
+      "description": "Disabled Tutor suppresses suggestions",
+      "surface": "CombatCard",
+      "remainingPicks": 1,
+      "legalRemaining": 4,
+      "tutorEnabled": false,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 0
+    },
+    {
+      "id": "surface_disabled",
+      "description": "Disabled surface suppresses suggestions",
+      "surface": "Shop",
+      "remainingPicks": 1,
+      "legalRemaining": 4,
+      "tutorEnabled": true,
+      "surfaceEnabled": false,
+      "expectedSuggestionCount": 0
+    },
+    {
+      "id": "no_legal_remaining",
+      "description": "Zero legal options remaining yields 0 suggestions",
+      "surface": "CombatPileSelect",
+      "remainingPicks": 2,
+      "legalRemaining": 0,
+      "tutorEnabled": true,
+      "surfaceEnabled": true,
+      "expectedSuggestionCount": 0
+    }
+  ],
+  "mulliganVectors": [
+    {
+      "id": "intercept_CombatCardPlay",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "CombatCardPlay",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_CombatPotion",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "CombatPotion",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_CombatEndTurn",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "CombatEndTurn",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_RestSiteSelf",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "RestSiteSelf",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_RestSiteMendAlly",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "RestSiteMendAlly",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_CardRewardPick",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "CardRewardPick",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_RewardSkip",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "RewardSkip",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_MapNodePick",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "MapNodePick",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_EventChoice",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "EventChoice",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "intercept_ShopPurchase",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "ShopPurchase",
+      "regretBps": 250,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "mend_ally_exact_threshold",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "RestSiteMendAlly",
+      "regretBps": 150,
+      "thresholdBps": 150,
+      "expectedDecision": "Intercept"
+    },
+    {
+      "id": "mend_ally_below_threshold",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "RestSiteMendAlly",
+      "regretBps": 149,
+      "thresholdBps": 150,
+      "expectedDecision": "Allow"
+    },
+    {
+      "id": "mend_ally_already_bypassed",
+      "mulliganEnabled": true,
+      "alreadyBypassed": true,
+      "kind": "RestSiteMendAlly",
+      "regretBps": 300,
+      "thresholdBps": 150,
+      "expectedDecision": "Allow"
+    },
+    {
+      "id": "mend_ally_disabled",
+      "mulliganEnabled": false,
+      "alreadyBypassed": false,
+      "kind": "RestSiteMendAlly",
+      "regretBps": 300,
+      "thresholdBps": 150,
+      "expectedDecision": "Allow"
+    },
+    {
+      "id": "combat_card_zero_regret",
+      "mulliganEnabled": true,
+      "alreadyBypassed": false,
+      "kind": "CombatCardPlay",
+      "regretBps": 0,
+      "thresholdBps": 150,
+      "expectedDecision": "Allow"
+    }
+  ],
+  "displayActVectors": [
+    {
+      "zeroBasedActIndex": 0,
+      "expectedDisplayAct": 1
+    },
+    {
+      "zeroBasedActIndex": 1,
+      "expectedDisplayAct": 2
+    },
+    {
+      "zeroBasedActIndex": 2,
+      "expectedDisplayAct": 3
+    },
+    {
+      "zeroBasedActIndex": 3,
+      "expectedDisplayAct": 4
+    },
+    {
+      "zeroBasedActIndex": 4,
+      "expectedDisplayAct": 5
+    }
+  ],
+  "hudSafeZoneVectors": [
+    {
+      "id": "reward_shove_1080p",
+      "description": "Reward screen shove attempt reqY=12 clears top bar y=84 to y=92",
+      "viewportW": 1920,
+      "viewportH": 1080,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 750,
+      "reqY": 12,
+      "expectedX": 750,
+      "expectedY": 92
+    },
+    {
+      "id": "negative_coords_1080p",
+      "description": "Negative requested coords clamp cleanly inside safe zone",
+      "viewportW": 1920,
+      "viewportH": 1080,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": -50,
+      "reqY": -20,
+      "expectedX": 8,
+      "expectedY": 92
+    },
+    {
+      "id": "bottom_right_overflow_1080p",
+      "description": "Bottom-right overflow clamps inside 1920x1080 margins",
+      "viewportW": 1920,
+      "viewportH": 1080,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 1900,
+      "reqY": 1070,
+      "expectedX": 1492,
+      "expectedY": 1028
+    },
+    {
+      "id": "topbar_shove_720p",
+      "description": "1280x720 top-bar shove clamps to y=92",
+      "viewportW": 1280,
+      "viewportH": 720,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 100,
+      "reqY": 0,
+      "expectedX": 100,
+      "expectedY": 92
+    },
+    {
+      "id": "interior_noop_720p",
+      "description": "1280x720 interior position passes through unchanged",
+      "viewportW": 1280,
+      "viewportH": 720,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 200,
+      "reqY": 200,
+      "expectedX": 200,
+      "expectedY": 200
+    },
+    {
+      "id": "bottom_right_overflow_1200p",
+      "description": "1920x1200 overflow clamps inside margins",
+      "viewportW": 1920,
+      "viewportH": 1200,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 1800,
+      "reqY": 1190,
+      "expectedX": 1492,
+      "expectedY": 1148
+    },
+    {
+      "id": "exact_top_boundary_1200p",
+      "description": "Exact top safe boundary y=92 stays unchanged",
+      "viewportW": 1920,
+      "viewportH": 1200,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 400,
+      "reqY": 92,
+      "expectedX": 400,
+      "expectedY": 92
+    },
+    {
+      "id": "degenerate_small_viewport",
+      "description": "Degenerate small viewport still clears top bar y=84",
+      "viewportW": 300,
+      "viewportH": 100,
+      "topBarBottomY": 84,
+      "margin": 8,
+      "deckW": 420,
+      "deckH": 44,
+      "reqX": 10,
+      "reqY": 10,
+      "expectedX": 8,
+      "expectedY": 92
+    }
+  ]
+}

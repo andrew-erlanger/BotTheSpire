@@ -1,0 +1,8 @@
+{
+  "description": "Documented formalization exemptions: mod/BotTheSpire/src/**/*{Policy,Gate,ScopeState}.cs files that are intentionally NOT modelled in formal/lean/BotTheSpireSpec/. Each entry needs a 1-line reason. Enforced by tests/test_lean_conformance.py (adding a new Policy/Gate/ScopeState file without a proof or an entry here FAILS CI).",
+  "exempt": {
+    "mod/BotTheSpire/src/Driver/Agency/TelegraphPolicy.cs": "Beat 1 telegraph-vs-silent-crime classifier is a float32 sigmoid over OCEAN/tilt plus a PRNG roll with no discrete safety invariant; its 1.5s counter-ping hold is already proven in ManualHold.lean and the classifier is covered by AccountableAgencyTests.cs.",
+    "mod/BotTheSpire/src/Ui/AiCommsInputGate.cs": "Stateless UI focus/cooldown predicates and comms-dock pixel layout with no state machine or game-safety invariant; covered by AiCommsTests.cs xUnit.",
+    "mod/BotTheSpire/src/Ui/LobbyEntryPolicy.cs": "Two stateless one-line enum predicates (ShouldShowBotPanel / ShouldShowDojoBadge) whose full truth table is exhaustively covered by LobbyEntryPolicyTests.cs."
+  }
+}
