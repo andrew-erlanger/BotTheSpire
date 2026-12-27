@@ -3,11 +3,12 @@
 ## 30-Second Walkthrough
 
 - **In-Process Engine (Zero External Processes):**
-  - Hooks STS2 (`.NET 9` / Godot) via `SpireHost` ([`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor), MIT) + [Harmony](https://github.com/pardeike/Harmony) patches.
-  - Pure managed C# SIMD (`BotTheSpire.PureCs`): **`0.32 ms` p50 / `1.40 ms` p95** main-thread tick; policy runs off-thread (**`35.0 ms` p50 / `55.4 ms` p95**).
-  - Steam Workshop build: **`0` Python, `0` EXEs, `0` P/Invokes, `0` `Process.Start`, `0` `Reflection.Emit`, `0` `unsafe`** (`3/3` IL Audit CLEAN across `v0.115.0`, `v0.114.0`, `v0.111.1`).
+  - **`SpireHost`** ([`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor), MIT): reads STS2's live game state into a clean structured snapshot and executes legal game actions without duplicating engine logic.
+  - **`Harmony`** ([`Lib.Harmony`](https://github.com/pardeike/Harmony)): patches STS2 C# methods at runtime inside the game process to mount UI overlays, route virtual-bot co-op packets over native Steam/ENet, and intercept choices for Golf Mode / Mulligan.
+  - **Pure C# `SIMD` (`BotTheSpire.PureCs`):** runs neural matrix math directly on CPU vector registers (`System.Numerics.Vector<float>`) inside STS2's `.NET 9` runtime — `0.32 ms` p50 / `1.40 ms` p95 main-thread tick; policy runs off-thread (`35.0 ms` p50 / `55.4 ms` p95).
+  - **Steam Workshop Hygiene:** `0` Python, `0` EXEs, `0` P/Invokes, `0` `Process.Start`, `0` `Reflection.Emit`, `0` `unsafe` (`3/3` IL Audit CLEAN across `v0.115.0`, `v0.114.0`, `v0.111.1`).
 - **4 Local Models (Pure Numeric Weights — Zero Executable Code):**
-  - **RL Policy + Value (`SpireNet` entity-attention transformer, built on [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet), trained on 1× RTX 4090):**
+  - **`SpireNet` — Entity-Graph Transformer** (built on [`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet), 1× RTX 4090): embeds every card, enemy, relic, potion, orb, teammate seat, map node & option as a typed entity token with relational graph edges (`edges` / `rel` attention biases) and outputs dual **Policy** (masked legal-action logits) + **Value** (calibrated `P(win)`) heads.
     - **Co-op (`~39 MB`):** 4P A10 (**`92.2%–100%`**); sees teammate HP/intents, Campfire `Mend`, `Smart Yield`, loot & map votes.
     - **6 Solo Specialists (`~38 MB` ea., lazy-loaded):** 1P A10 (**`88.5%`** overall / **`92.5%`** ex-Fool); powers Live Tutor & Golf Mode.
     - *Caveat:* Not trained on Dread or Custom Deck modifiers (e.g. Sealed Deck) yet.
@@ -53,6 +54,12 @@ flowchart LR
     GPT -->|"Async background thread"| BANTER
     BANTER --> STS2
 ```
+
+---
+
+## SpireNet Model Architecture
+
+![SpireNet Entity-Graph Transformer Architecture](docs/assets/arch_spirenet.png)
 
 ---
 
