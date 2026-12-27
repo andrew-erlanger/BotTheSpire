@@ -21,6 +21,24 @@
 
 ---
 
+## Prior Art & Attribution
+
+Bot the Spire stands directly on prior open-source work. To keep attribution crystal clear and never claim upstream work as our own:
+
+### Upstream Prior Art (Not Ours — Built Directly On)
+- **[`YuuLuo/spire-advisor`](https://github.com/YuuLuo/spire-advisor) (MIT):** `SpireHost` (`HostSrc`) live game-state observation & action bridge (vendored under `mod/SpireAdvisor/mod/HostSrc/` with original MIT `LICENSE`), plus the original STS2 live-advisor concept.
+- **[`YuuLuo/spirenet`](https://github.com/YuuLuo/spirenet) (MIT):** Core `SpireNet` Entity-Graph Transformer architecture, observation schema, and tokenizer design (`SpireTokenizer` / `Schema`).
+- **[`pardeike/Harmony`](https://github.com/pardeike/Harmony) (MIT):** Runtime .NET method-patching library (`Lib.Harmony`).
+- **Base Pretrained Models & Datasets:** HuggingFaceTB `SmolLM2-135M-Instruct` (Apache 2.0, base weights for `SpireGPT`), `Qwen2.5-32B-AWQ` (teacher distillation), and Google `Quick, Draw!` (CC-BY 4.0, base dataset for `SketchCNN`).
+- **Game & Toolchain:** Mega Crit's *Slay the Spire 2* (unofficial community mod — not affiliated with or endorsed by Mega Crit), Godot 4, .NET 9, and Lean 4.
+
+### Original Work Built On Top in Bot the Spire
+- **Multiplayer Co-op Extension & Training:** Extended observations, actions, and RL training to 2P–4P co-op (teammate HP/intents, Campfire `Mend` targeting, `Smart Yield`, virtual-seat Steam/ENet co-op hosting) plus the 6 lazy-loaded 1P Solo Class Specialists.
+- **Pure C# SIMD In-Process Runtime (`BotTheSpire.PureCs`):** Zero-Python, zero-ONNX-Runtime, zero-P/Invoke managed C# inference engines for `SpireNet` (`.btsm`), `SketchCNN` (`.btsk`), and `SpireGPT` (`.sgpt`).
+- **Mod UX, Personality & Verification:** Native STS2 overlays, Golf Mode + Mulligan, Per-Surface Toggles, BTS Dojo, Film Room / Fumble Cards, `SafeRegretProjector` / Hawkes banter / Chemistry, `SketchCNN` map-doodle reactions, and the 12 Lean 4 formal specifications + Workshop IL/ABI audit tooling.
+
+---
+
 ## System Data Flow
 
 Everything executes **inside the STS2 `.NET 9` Godot process** — there are no sidecar servers, Python interpreters, or native helper libraries in Steam Workshop builds.
